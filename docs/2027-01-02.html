@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MA 時事日報 — 2027-01-02</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+(function () {
+  var s = {};
+  try { s = JSON.parse(localStorage.getItem("ma-reader")) || {}; } catch (e) {}
+  var r = document.documentElement;
+  r.dataset.theme = s.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  r.dataset.font = s.font || "default";
+  r.dataset.lh = s.lh || "normal";
+  r.dataset.w = s.w || "normal";
+  if (s.fs) r.style.setProperty("--fs", s.fs + "px");
+  window.__loadKai = function () {
+    if (document.getElementById("kai-font")) return;
+    var l = document.createElement("link");
+    l.id = "kai-font"; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400&display=swap";
+    document.head.appendChild(l);
+  };
+  if (r.dataset.font === "kai") window.__loadKai();
+})();
+</script>
+  <style>
+
+:root {
+    --bg: #FAFAF7;
+    --surface: #FFFFFF;
+    --ink: #161616;
+    --text: #3B3B38;
+    --label: #55554F;
+    --muted: #8E8E89;
+    --rule: #E4E3DE;
+    --serif: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+    --sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    --f-body: var(--sans);
+    --f-head: var(--serif);
+    --fw: 300;
+    --fs: 16px;
+    --lh: 1.95;
+    --measure: 640px;
+}
+
+/* ── 閱讀設定：主題 ── */
+:root[data-theme="sepia"] {
+    --bg: #F5EEDC;
+    --surface: #FBF6EA;
+    --ink: #2A2216;
+    --text: #463B2A;
+    --label: #5F523C;
+    --muted: #8C7E66;
+    --rule: #E3D8BF;
+}
+:root[data-theme="dark"] {
+    --bg: #121211;
+    --surface: #1C1C1A;
+    --ink: #ECECE8;
+    --text: #C6C6C1;
+    --label: #A5A59F;
+    --muted: #7C7C77;
+    --rule: #2C2C2A;
+}
+
+/* ── 閱讀設定：字體 / 行距 / 欄寬 ── */
+:root[data-font="sans"]   { --f-body: var(--sans);  --f-head: var(--sans);  --fw: 400; }
+:root[data-font="serif"]  { --f-body: var(--serif); --f-head: var(--serif); --fw: 400; }
+:root[data-font="kai"]    { --f-body: "LXGW WenKai TC", var(--serif); --f-head: "LXGW WenKai TC", var(--serif); --fw: 400; }
+:root[data-font="system"] { --f-body: -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif; --f-head: var(--f-body); --fw: 400; }
+:root[data-lh="tight"] { --lh: 1.75; }
+:root[data-lh="loose"] { --lh: 2.25; }
+:root[data-w="narrow"] { --measure: 560px; }
+:root[data-w="wide"]   { --measure: 800px; }
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: var(--f-body);
+    font-weight: var(--fw);
+    background: var(--bg);
+    color: var(--text);
+    line-height: var(--lh);
+    letter-spacing: 0.02em;
+    -webkit-font-smoothing: antialiased;
+    animation: fade 0.9s ease both;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--rule); transition: border-color 0.3s, color 0.3s; }
+a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+.container { max-width: var(--measure); margin: 0 auto; padding: 160px 24px 120px; }
+
+.eyebrow {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--label);
+}
+
+/* ── Header ── */
+header { margin-bottom: 176px; }
+header .eyebrow { margin-bottom: 40px; }
+header h1 {
+    font-family: var(--f-head);
+    font-size: 44px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+}
+.meta { margin-top: 32px; font-size: 13px; color: var(--muted); letter-spacing: 0.08em; }
+.meta span + span::before { content: "—"; margin: 0 14px; color: var(--rule); }
+
+/* ── Top 5 ── */
+.top5 { margin-bottom: 200px; }
+.top5 .eyebrow { margin-bottom: 48px; }
+.top5 ol { list-style: none; counter-reset: t; }
+.top5 li {
+    counter-increment: t;
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    padding: 30px 0;
+    border-top: 1px solid var(--rule);
+    color: var(--ink);
+    font-size: var(--fs);
+    line-height: calc(var(--lh) - 0.1);
+}
+.top5 li:last-child { border-bottom: 1px solid var(--rule); }
+.top5 li::before {
+    content: counter(t, decimal-leading-zero);
+    font-family: var(--serif);
+    font-size: 14px;
+    color: var(--label);
+    padding-top: 2px;
+}
+.top5 .sec { display: block; font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: 0.16em; color: var(--label); margin-bottom: 6px; }
+
+/* ── Section ── */
+.section { margin-bottom: 200px; }
+.section-header { display: flex; align-items: baseline; gap: 20px; margin-bottom: 104px; }
+.section-num { font-family: var(--serif); font-size: 14px; color: var(--label); }
+.section-header h2 {
+    font-family: var(--f-head);
+    font-size: 28px;
+    font-weight: 400;
+    color: var(--ink);
+    letter-spacing: 0.12em;
+}
+
+/* ── Article ── */
+.article { padding-bottom: 96px; margin-bottom: 96px; border-bottom: 1px solid var(--rule); }
+.article:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.article h3 {
+    font-family: var(--f-head);
+    font-size: calc(var(--fs) + 6px);
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.65;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+}
+.article .kind { font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: 0.16em; color: var(--muted); margin-bottom: 40px; }
+.article .label {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--label);
+    margin: 44px 0 12px;
+}
+.article .body { font-size: var(--fs); }
+
+.outlook-row { display: grid; grid-template-columns: 88px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--rule); font-size: calc(var(--fs) - 1px); }
+.outlook-row:last-child { border-bottom: 1px solid var(--rule); }
+.outlook-row span { font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--label); letter-spacing: 0.1em; padding-top: 3px; }
+
+.watch { font-size: calc(var(--fs) - 2px); color: var(--label); }
+.watch span + span::before { content: "/"; margin: 0 12px; color: var(--rule); }
+
+.interview { margin-top: 56px; padding-left: 24px; border-left: 1px solid var(--ink); }
+.interview .label { margin-top: 0; }
+.interview .label ~ .label { margin-top: 32px; }
+.interview .verbal { font-family: var(--f-head); font-size: var(--fs); color: var(--ink); line-height: calc(var(--lh) + 0.05); }
+
+.sources { margin-top: 48px; font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0.04em; line-height: 2.2; }
+.sources a + a { margin-left: 16px; }
+.sources .src-label { margin-right: 16px; letter-spacing: 0.2em; color: var(--label); }
+
+/* ── Brief ── */
+.brief { padding-bottom: 48px; margin-bottom: 48px; }
+.brief h3 { font-size: calc(var(--fs) + 1px); margin-bottom: 12px; }
+.brief .body { font-size: calc(var(--fs) - 1px); }
+.brief .sources { margin-top: 20px; }
+
+/* ── Footer ── */
+footer { padding-top: 48px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 12px; font-weight: 400; color: var(--muted); letter-spacing: 0.04em; line-height: 2.2; }
+
+/* ── 閱讀設定面板 ── */
+.reader-btn, .reader button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+.reader-btn {
+    position: fixed; top: 20px; right: 20px; z-index: 20;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 999px;
+    background: var(--surface); color: var(--ink);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px var(--rule);
+    font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 0.04em;
+}
+.reader-btn b { font-family: var(--serif); font-size: 15px; font-weight: 600; }
+.reader {
+    position: fixed; top: 64px; right: 20px; z-index: 20;
+    width: 320px; max-width: calc(100vw - 32px);
+    padding: 16px; border-radius: 16px;
+    background: var(--surface); color: var(--ink);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12), 0 0 0 1px var(--rule);
+    font-family: var(--sans); font-size: 13px; font-weight: 400; line-height: 1.4; letter-spacing: 0.02em;
+}
+.reader[hidden] { display: none; }
+.reader-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; color: var(--label); font-size: 12px; }
+.reader-head button { color: var(--label); text-decoration: underline; text-underline-offset: 3px; font-size: 12px; }
+.reader .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+.reader .opt {
+    height: 40px; border-radius: 10px;
+    background: var(--bg); box-shadow: inset 0 0 0 1px transparent;
+    transition: box-shadow 0.2s;
+}
+.reader .opt[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.reader .opt[data-v="light"] { background: #FFFFFF; color: #161616; }
+.reader .opt[data-v="sepia"] { background: #F1E7CF; color: #5F4B2A; }
+.reader .opt[data-v="dark"]  { background: #161616; color: #F2F2EE; }
+.reader .opt[data-v="dark"][aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px #161616, inset 0 0 0 3px #F2F2EE; }
+.reader .opt[data-v="sans"]   { font-family: var(--sans); }
+.reader .opt[data-v="serif"]  { font-family: var(--serif); }
+.reader .opt[data-v="kai"]    { font-family: "LXGW WenKai TC", var(--serif); }
+.reader .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.reader .track { display: flex; padding: 4px; gap: 4px; border-radius: 12px; background: var(--bg); }
+.reader .track button { flex: 1; height: 34px; border-radius: 8px; color: var(--label); }
+.reader .track button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 500; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.reader .track .fs-val { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 500; }
+.reader .track svg { display: block; margin: 0 auto; }
+
+@media print { .reader-btn, .reader { display: none; } }
+
+@media (max-width: 600px) {
+    .container { padding: 96px 20px 80px; }
+    header { margin-bottom: 120px; }
+    header h1 { font-size: 34px; }
+    .top5, .section { margin-bottom: 140px; }
+    .top5 li { grid-template-columns: 40px 1fr; }
+    .section-header { margin-bottom: 72px; }
+    .article { padding-bottom: 72px; margin-bottom: 72px; }
+    .outlook-row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+  </style>
+</head>
+<body>
+  <button class="reader-btn" type="button" aria-expanded="false" aria-controls="reader"><b>Aa</b>閱讀設定</button>
+<div class="reader" id="reader" role="dialog" aria-label="閱讀設定" hidden>
+  <div class="reader-head"><span>閱讀設定</span><button type="button" data-reset>恢復預設</button></div>
+  <div class="grid">
+    <button type="button" class="opt" data-k="theme" data-v="light">淺色</button>
+    <button type="button" class="opt" data-k="theme" data-v="sepia">護眼</button>
+    <button type="button" class="opt" data-k="theme" data-v="dark">深色</button>
+  </div>
+  <div class="grid">
+    <button type="button" class="opt" data-k="font" data-v="default">預設</button>
+    <button type="button" class="opt" data-k="font" data-v="sans">思源黑體</button>
+    <button type="button" class="opt" data-k="font" data-v="serif">思源宋體</button>
+    <button type="button" class="opt" data-k="font" data-v="kai">霞鶩文楷</button>
+    <button type="button" class="opt" data-k="font" data-v="system">系統字體</button>
+  </div>
+  <div class="row">
+    <div class="track"><button type="button" data-fs="-1" aria-label="縮小字級">A−</button><span class="fs-val">16</span><button type="button" data-fs="1" aria-label="放大字級">A+</button></div>
+    <div class="track">
+      <button type="button" data-k="lh" data-v="tight" aria-label="緊湊行距"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 5h10M3 8h10M3 11h10"/></svg></button>
+      <button type="button" data-k="lh" data-v="normal" aria-label="標準行距"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 4h10M3 8h10M3 12h10"/></svg></button>
+      <button type="button" data-k="lh" data-v="loose" aria-label="寬鬆行距"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M3 3h10M3 8h10M3 13h10"/></svg></button>
+    </div>
+  </div>
+  <div class="track">
+    <button type="button" data-k="w" data-v="narrow">窄欄</button>
+    <button type="button" data-k="w" data-v="normal">標準欄</button>
+    <button type="button" data-k="w" data-v="wide">寬欄</button>
+  </div>
+</div>
+<script>
+(function () {
+  var KEY = "ma-reader", DEF_FS = 16, MIN_FS = 14, MAX_FS = 22;
+  var r = document.documentElement;
+  var btn = document.querySelector(".reader-btn"), panel = document.getElementById("reader");
+  var s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function sync() {
+    panel.querySelectorAll("[data-k]").forEach(function (b) {
+      b.setAttribute("aria-pressed", r.dataset[b.dataset.k] === b.dataset.v);
+    });
+    panel.querySelector(".fs-val").textContent = s.fs || DEF_FS;
+  }
+  function toggle(open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", open);
+  }
+
+  btn.addEventListener("click", function (e) { e.stopPropagation(); toggle(panel.hidden); });
+  document.addEventListener("click", function (e) { if (!panel.hidden && !panel.contains(e.target)) toggle(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") toggle(false); });
+
+  panel.addEventListener("click", function (e) {
+    var b = e.target.closest("button");
+    if (!b) return;
+    if (b.dataset.k) {
+      s[b.dataset.k] = r.dataset[b.dataset.k] = b.dataset.v;
+      if (b.dataset.v === "kai") window.__loadKai();
+    } else if (b.dataset.fs) {
+      s.fs = Math.min(MAX_FS, Math.max(MIN_FS, (s.fs || DEF_FS) + Number(b.dataset.fs)));
+      r.style.setProperty("--fs", s.fs + "px");
+    } else if (b.hasAttribute("data-reset")) {
+      s = {};
+      r.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      r.dataset.font = "default"; r.dataset.lh = "normal"; r.dataset.w = "normal";
+      r.style.removeProperty("--fs");
+    }
+    save(); sync();
+  });
+  sync();
+})();
+</script>
+  <div class="container">
+    <header>
+      <p class="eyebrow">Daily Briefing · <a href="index.html">Archive</a></p>
+      <h1>MA 時事日報</h1>
+      <p class="meta"><span>2027-01-02　星期六</span><span>20 則精選</span><span>16 個來源</span></p>
+    </header>
+
+    <section class="top5">
+      <p class="eyebrow">Today's Five</p>
+      <ol><li><div><span class="sec">總經 / 地緣政治</span>美以在美東1月1日晚間重啟「史詩怒火行動」，159處地點、27省遇襲，福爾多、伊斯法罕、納坦茲核設施被炸，賈利利確認身亡、最高領袖穆吉塔巴生死未卜（川普稱5至7成已死）；伊朗反擊四個波灣國家美軍基地、美駐利雅德與巴格達使館遇襲，並宣布禁止油輪在波灣及阿曼灣裝油，美軍同步暫停護航荷莫茲——分析師看油價100至130美元，El-Erian稱更高能源成本與房貸利率「幾乎不可避免」；民主黨3日接掌國會誓言限制動武，2027年開局的定價核心從「Fed升幾碼」變成「戰爭＋升息」雙重緊縮</div></li>
+<li><div><span class="sec">AI / 半導體</span>《2026年出口管制現代化法案》1月2日自動生效、新加坡起訴Megaspeed 1.62億美元輝達伺服器案、中芯聯合創辦人承認與台積差距拉大到5至6年；同日紐約RAISE法生效（重大事件72小時內通報）、準議長傑福瑞斯喊暫停先進模型、眾院2月傳喚馬斯克/Amodei/Altman/祖克柏、中國公布首部AI綜合法草案——AI產業一天之內同時進入「出口管制更嚴、安全監管更嚴」的雙軌時代，台積電1月14日法說成為台股44K或35K的分水嶺</div></li>
+<li><div><span class="sec">能源 / 基建</span>伊朗禁油輪裝油、美軍停護航、IG平台WTI周末已跳漲，E24看120、彭博看130美元；2026年布蘭特漲逾40%、波灣到亞洲運費一度破每日100萬美元，追蹤油運費率的ETF成年度最佳交易；台灣方面中油宣布下周汽柴油凍漲、戰後已吸收389.8億元，經濟部定調春節前不漲——油價的地緣溢價正第二度餵進通膨與央行升息路徑，英國電價上限同日跳升26%</div></li>
+<li><div><span class="sec">台灣 / 亞太</span>台股2026年漲9,871.67點、34.08%奪全球冠軍，但外資賣超3.51兆元史上最大、散戶若從高點追進平均蒸發249萬元；開年同時面臨美伊戰火與1月14日台積電法說三情境（最佳攻44K、最差下探35K），28家上市櫃2月1日前發放2,489.7億元現金股利是多方資金來源，而鼎元延後現增、光聖取消GDR、川湖延後CB顯示募資窗口已經收窄——壽險業11月淨值單月蒸發4,195億元、券商17家增資744億元，金融業的資本結構也在重排</div></li>
+<li><div><span class="sec">不動產 / 私募</span>台灣人壽920億元投入台灣超巨蛋（770億）與高雄澄清湖都更（150億），2026年保險業投資公建金額創歷史新高，民間資金投資公共建設兩年累計7,000億元、提前達成第一階段目標；另類資產端則分裂：SPAC重回機器人公司的上市捷徑、2026年新增近190家獨角獸，但避險基金寫2022年以來最差年、激進放空者復甦、Blue Whale減碼輝達——壽險資金正從海外債券轉向國內實體資產，這是開發資本與中信投資專案最直接的資金來源變化</div></li>
+</ol>
+    </section>
+
+    <section class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>總經 / 地緣政治</h2>
+  </div>
+  <article class="article">
+  <h3>美以重啟「史詩怒火行動」空襲伊朗159處、最高領袖生死未卜 — 伊朗禁油輪裝油、美軍停護航，2027年開局從「升息周期」升級為「戰爭＋升息」雙重緊縮</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">美東時間1月1日周五晚間（台灣2日凌晨），美國與以色列重啟2026年2月28日首次發動的「史詩怒火行動」，川普在真實社群公布地圖顯示伊朗27省、159處地點遇襲，德黑蘭、麥什赫德、伊斯法罕均傳爆炸，IAEA證實福爾多、伊斯法罕核設施遇襲、以軍同步轟炸納坦茲，美軍並對荷莫茲海峽一座伊朗島嶼投下最大非核炸彈。伊朗最高國家安全委員會前秘書長賈利利（Saeed Jalili）確認身亡、副秘書長卡尼傳斃命，以色列研判最高領袖穆吉塔巴．哈米尼已在麥什赫德喪生，川普稱機率「5成、甚至高達7成」，但其X帳號上午仍發出祈求勝利貼文。伊朗隨即反擊：革命衛隊宣稱攻擊四個波灣國家的美軍基地與雷達站，美國駐利雅德大使館疑遭空襲起火、巴格達使館遭5架無人機攻擊，杜拜防空攔截碎片墜落造成1人死亡，伊朗境內死亡人數增至37人、網路被切斷，卡達發布全國緊急警報，伊拉克與敘利亞關閉空域24小時，阿聯酋航空一度暫停杜拜出發航班報到。最關鍵的經濟動作是：伊朗宣布禁止油輪在波灣及阿曼灣裝油、揚言攻擊違令碼頭，美軍同時暫停為通過荷莫茲的船舶提供引導護航「直至另行通知」。政治面：工商時報引述美以官員指川普與以色列新總理艾森科特上周在海湖莊園秘密敲定行動，目的是給伊朗致命一擊後宣布勝利、體面撤軍；民主黨3日接掌參眾兩院，準參院多數黨領袖舒默誓言動用「所有憲法工具」限制總統動武；川普則稱「擊敗伊朗比談成協議容易」、行動「遠未結束」，並以伊朗研發霧化芬太尼武器、破壞陰謀遍及20國為由辯護。市場面：德黑蘭TEDPIX開年首日盤中重挫，El-Erian警告更高能源成本與房貸利率「幾乎不可避免」、全球更接近衰退，CNBC分析師看油價重返100美元、E24看120、彭博經濟分析師看最高130美元。</p><p class="label">解讀</p><p class="body">這不是12月「有限打擊」的延續，而是一次以斬首與核設施為目標、且同步切斷荷莫茲海運的全面升級，市場在12月31日才剛以布蘭特90.33美元、美債10年期5.21%定價「有限衝突」，周一開盤的重新定價會是缺口式的。真正的基本面變化不在油價一天漲幾%，而在「伊朗禁裝油＋美軍停護航」兩件事同時成立，等於荷莫茲在法律與實務上都回到2026年秋天運費破百萬美元/日的封鎖狀態；更深一層，民主黨3日接管國會、川普在不受歡迎的戰爭中押上政治遺產，意味著這場戰爭的「結束機制」是華府內部憲政衝突而非外交談判，時間軸會比市場預期更長。</p><p class="label">傳導鏈</p><p class="body">美以斬首行動＋核設施遇襲 → 伊朗禁油輪裝油、美軍停護航荷莫茲 → 波灣原油與LNG出口中斷風險重現、運費與保費跳升 → 布蘭特從90美元向100至130美元區間定價 → 能源CPI上行、Fed原已鷹派的升息路徑再加碼（預測市場對25/50/75bp機率相當）→ 美債10年期5.21%續升、美元避險走強 → 亞股周一拋售、新台幣33元關卡承壓、外資續流出 → 台灣航空/貨櫃/石化成本上升，中油凍漲吸收金額從389.8億元續增 → 民主黨國會與川普憲政對抗，戰爭結束時點不確定性拉長</p><p class="label">結構性</p><p class="body">結構性：這是自2026年2月以來第二次全面開戰，顯示美伊已沒有可信的停火框架（6月協議已瓦解），荷莫茲「不可靠」已成為波灣國家投資管線繞道的長期假設，而非單次事件。</p><p class="label">矛盾訊號</p><p class="body">經濟日報分析師認為「已非初次開戰、政治因素對股市實質衝擊有限、油價未突破去年高點、核心仍在AI」；但同一天伊朗禁止油輪裝油、美軍停護航、El-Erian談衰退、彭博看130美元——台灣本地券商的「習慣化」論述與國際端的「升級」論述明顯衝突，哪一邊對取決於荷莫茲實際斷航天數，而非空襲本身。</p><p class="label">分叉情境</p><p class="body">如果伊朗在一周內實際攻擊波灣能源基礎設施（沙烏地、UAE出口碼頭）且荷莫茲斷航超過10天，則布蘭特測試120至130美元、美債10年期上看5.5%、Fed在1月底會議討論50bp的機率大增，台股跌破38,000點封關價並測試36,000至37,000；如果伊朗反擊限於美軍基地與使館、油輪禁令在一至兩周內因國際壓力鬆動、且民主黨國會3日後迅速推動戰爭權力決議限制川普，則油價在95至105美元震盪後回落、市場回到「Fed升1至2碼」的原定價，台股在38,000至40,000區間等待1月14日台積電法說。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：周一亞股開盤面臨拋售，台指期補跌風險高（12月31日夜盤已跌509點），布蘭特首周在95至110美元震盪，美元指數站上105，新台幣測試33.3至33.5元；關鍵觀察是伊朗油輪禁令是否在1月中旬前執行、以及1月27至28日Fed會議是否從1碼升級為2碼討論。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：若戰事持續至第一季末，2027年全球通膨路徑將比12月FOMC預估上修0.3至0.5個百分點，Fed終端利率再上移至少1碼，波灣管線繞道投資（CNBC報導2027年減少對荷莫茲依賴的管線擴建）加速，亞洲LNG長約議價權轉向賣方；台灣經濟成長預估5.9%至7.2%的下緣面臨下修壓力。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：美國在伊朗、古巴兩線動武但「能摧毀、不能確保政治結果」（Al Jazeera評論），美國軍事霸權與盟友信任的分歧成為結構性折價，歐亞盟友加速能源與供應鏈去中東化；能源地緣溢價從「事件」變成「常態成本」，對基建資產的長期折現率與保險成本永久上修。</div></div><p class="label">持續追蹤</p><p class="watch"><span>伊朗油輪裝油禁令是否實際執行、荷莫茲通過船舶數與波灣到亞洲VLCC運費（2026年秋曾破100萬美元/日）</span><span>布蘭特是否站穩100美元、美債10年期是否突破5.3%</span><span>民主黨1月3日接掌國會後戰爭權力決議進度與川普彈劾討論</span><span>穆吉塔巴生死確認與伊朗接班動向，決定伊朗是走向談判還是更激進</span><span>美國駐沙烏地、伊拉克使館遇襲後，沙烏地與UAE是否被迫選邊</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">國泰CIM會問：戰爭重啟對美債殖利率曲線的含義——短端隨Fed升息預期上移、長端隨通膨溢價上移，曲線是熊平還是熊陡？你會怎麼調整債券存續期間？中信投資專案會問：跨國專案評估中地緣風險怎麼定價——保險成本、運費、能源成本三個變數怎麼進DCF？開發資本會問：荷莫茲「不可靠」成為常態，對亞洲LNG接收站與管線基建的IRR假設有什麼影響？元大投行法金會問：企業客戶的避險需求（油價、匯率）會如何變化？</p><p class="label">口說版</p><p class="verbal">「我會把1月2日的美以空襲看成2027年第一個重新定價事件，但重點不在空襲本身，而在伊朗禁油輪裝油、美軍同步停護航這兩件事同時成立，等於荷莫茲回到去年秋天運費破百萬美元的封鎖狀態。12月31日市場以布蘭特90美元、美債10年期5.21%定價的是有限衝突，如果斷航超過10天，我預期油價測試120美元、Fed從升1碼升級到討論2碼。對國泰CIM的債券部位來說，這是熊平而不是熊陡——短端升息預期上移得比長端快，我會縮短存續期間、同時增加抗通膨債比重。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html" target="_blank">CNBC</a><a href="https://www.ft.com/content/573a552b-e90b-4888-95d1-1ff81c9b3e56" target="_blank">Financial Times</a><a href="https://www.aljazeera.com/features/2027/1/2/as-us-israel-resume-strikes-on-iran-what-happens-next?traffic_source=rss" target="_blank">Al Jazeera</a><a href="https://www.bbc.co.uk/news/articles/cmwyywkxe011o?at_medium=RSS&at_campaign=rss" target="_blank">BBC</a><a href="https://www.ft.com/content/b7d2e8a5-a02a-42ac-a1dd-1584455cd311?syn-25a6b1a6=1" target="_blank">Financial Times</a></div><div><span class="src-label">台灣報導</span><a href="https://money.udn.com/money/story/5599/9976331" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5599/9976515" target="_blank">經濟日報</a><a href="https://www.ctee.com.tw/news/20270102700596-430701" target="_blank">工商時報</a><a href="https://www.cna.com.tw/news/aopl/202701020164.aspx" target="_blank">中央社</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690293" target="_blank">自由財經</a></div></div>
+</article>
+<article class="article">
+  <h3>Fed升息周期與美債5.2%（持續追蹤）— 12月會議紀要支持續升、部分官員開放更大幅度，預測市場對25/50/75bp機率相當，2027首周交易在「死亡交叉＋戰爭」中開局</h3>
+  <p class="kind">持續追蹤中</p>
+  <p class="label">發生什麼事</p><p class="body">Fed 12月8至9日會議紀要顯示官員預期還有更多升息、部分人對更大幅度持開放態度（Fed已在2026年9月與12月各升1碼）；CNBC報導預測市場交易者對2027年全年升25、50、75個基點的機率大致相當。美債10年期殖利率以5.21%封關，是2001年以來首次以5%以上結束一年；美股封關日連四黑，標普500全年僅漲6.14%、那斯達克個位數漲幅，寫2022年以來最差，但美元指數全年漲近一成、10年來最強，輝達第四季暴跌41%、費半全年仍漲近32%。川普12月28日稱Fed是美國「最危險的敵人」要求降息，紐約Fed總裁Williams則說AI驅動的通膨需要更高利率。CNBC指標普500出現死亡交叉、無聖誕行情，FT點出2027年「憂慮之牆」是通膨、機器人與債務，避險基金2026年在AI回檔中寫2022年以來最差表現。</p><p class="label">關鍵數據</p><p class="body">美債10年期5.21%封關（2001年以來首次）；標普500全年+6.14%、美元指數+近10%；預測市場對升25/50/75bp機率相當；Fed 2026年9月、12月各升1碼</p><p class="label">解讀</p><p class="body">市場進入2027年時，通膨的來源已從「關稅＋能源」轉為「AI需求＋能源＋關稅」三重疊加，Williams直接把AI需求列為升息理由，代表Fed不再把AI資本支出視為供給面生產力故事，而是需求面通膨故事；1月2日的伊朗戰爭把能源這一項再度點燃，預測市場原本三等分的機率會向50至75bp傾斜。川普「最危險的敵人」言論與Fed鷹派的對撞，加上民主黨接掌國會，意味著2027年Fed獨立性本身會成為定價變數。</p><p class="label">傳導鏈</p><p class="body">AI資本支出需求＋能源（伊朗）＋關稅（加拿大35%、銅15%）三重通膨 → Fed 1月27至28日會議升息幅度討論從1碼轉向2碼 → 美債10年期5.2%至5.5%、美元續強 → 高估值科技股評價壓縮（輝達Q4 -41%）、資金轉向價值與防禦 → 新興市場與亞幣承壓、外資流出台股 → 企業融資成本上升、2027年IPO與增資窗口收窄</p><p class="label">分叉情境</p><p class="body">如果1月CPI年增率再升且Fed升2碼，則10年期5.5%、標普500再跌8%至10%、台股外資續賣；如果能源衝擊被需求放緩抵銷、Fed維持1碼且暗示接近終點，則10年期回到5.0%以下、成長股反彈但幅度受AI ROI疑慮限制。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：1月4至8日首周交易在戰爭衝擊下偏空，標普500測試死亡交叉後的支撐；1月27至28日FOMC是關鍵，若升2碼或點陣圖終端利率上修，美債10年期上看5.4%至5.5%。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：公股銀預期Fed升息循環在第二季觸頂、美元優勢第二季起消退（臺企銀估Q1美元指數104至106.5）；但若伊朗戰事拖過第一季，觸頂時點延後至第三季，美元強勢延長。</div></div>
+  <div class="interview"><p class="label">口說版</p><p class="verbal">「2027年開局最重要的定價不是Fed升不升，而是升幾碼、以及通膨來源的結構改變。Williams把AI需求列為升息理由，代表Fed把AI從供給面生產力故事改看成需求面通膨故事，這會讓升息周期比市場預期更長。國泰CIM的角度，我會關注10年期5.21%是否在1月FOMC後突破5.5%，因為那會直接壓縮台股的評價倍數，也會讓新台幣33元關卡失守。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cnbc.com/2026/12/30/fed-officials-see-more-rate-hikes-ahead-with-some-open-to-bigger-moves-minutes-show.html" target="_blank">CNBC</a><a href="https://www.cnbc.com/2026/12/30/prediction-market-traders-are-split-on-rate-outlook-for-2027.html" target="_blank">CNBC</a><a href="https://www.ft.com/content/2d83f1c7-5230-413e-9dbf-57e003e768bf?syn-25a6b1a6=1" target="_blank">Financial Times</a><a href="https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html" target="_blank">CNBC</a></div><div><span class="src-label">台灣報導</span><a href="https://www.ctee.com.tw/news/20270102700036-430302" target="_blank">工商時報</a><a href="https://www.ctee.com.tw/news/20270102700083-430302" target="_blank">工商時報</a><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=4ef4bd5f-dc33-4365-9b2a-a338a3240f80&utm_source=3757182657962637571867&utm_medium=RSS" target="_blank">MoneyDJ</a></div></div>
+</article>
+<article class="article">
+  <h3>北美汽車貿易戰（持續追蹤）— 加拿大汽車關稅25%升至35%、《聯網車輛安全法案》1月2日生效封殺中國車至少15年，比亞迪銷售成長寫六年最弱、北京揚言反制</h3>
+  <p class="kind">持續追蹤中</p>
+  <p class="label">發生什麼事</p><p class="body">白宮周四宣布將加拿大汽車與零組件關稅從25%調升至35%（低於先前揚言的50%），理由是加拿大行為「損害美國國家安全」，自由財經引述分析指豐田、本田受影響最大。川普周三簽署的《聯網車輛安全法案》1月2日正式生效，禁止美國進口、銷售甚至製造中國品牌汽車至2040年代、為期至少15年，是數十年來美國最重要的汽車業立法，北京批「極其惡劣」並將採取反制。同日CNBC報導比亞迪2026年銷售成長寫六年最弱，海外擴張加劇國際競爭、貿易壁壘威脅關鍵成長來源；中國車在挪威市占2026年首次突破20%引發數據安全疑慮，法國2026年電動車占比達35%、特斯拉與中國品牌搶市。FT報導美國汽車零組件供應商在關稅下尋求汽車業以外的出路。</p><p class="label">關鍵數據</p><p class="body">加拿大汽車關稅25%→35%；中國車禁令至少15年、1月2日生效；比亞迪成長六年最弱；中國車挪威市占>20%、法國電動車占比35%</p><p class="label">解讀</p><p class="body">美國同一周對盟友（加拿大）與對手（中國）同時出手，顯示汽車關稅的邏輯已不是「對等貿易」而是「北美製造回流＋技術脫鉤」；對加拿大35%而非50%是留給談判空間，但對中國車15年禁令是無法談判的結構性封鎖。比亞迪成長放緩與歐洲市占攀升同時發生，代表中國車的增量正全部押在歐洲與新興市場，歐洲下一步的數據安全管制（挪威案例）是中國車企最大的尾部風險。</p><p class="label">傳導鏈</p><p class="body">加拿大關稅35%＋中國車禁令生效 → 北美整合供應鏈成本上升、豐田本田加拿大廠利潤壓縮 → 美國新車價格上漲、核心商品CPI黏著 → Fed升息理由再添一項 → 中國車企轉向歐洲與東南亞傾銷、價格戰升級 → 歐洲以數據安全為由跟進管制的機率上升 → 台灣車用電子（聯網、ADAS）客戶結構從中國車企轉向日歐車企</p><p class="label">分叉情境</p><p class="body">如果加拿大在一個月內以報復關稅回應且美國升至50%，則北美汽車供應鏈出現實質產能轉移、美國車價年增5%以上；如果雙方在35%基礎上達成USMCA修訂，則關稅成為談判籌碼而非常態，市場影響限於日系車廠。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：加拿大是否報復及美加談判進度，北京反制是否針對美國農產品或稀土；北美車廠第一季財測會下修。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：歐盟對中國聯網車的數據安全審查若從挪威擴大到歐盟層級，比亞迪海外成長故事面臨第二次重估；美國車價上漲對核心CPI貢獻約0.1至0.2個百分點。</div></div>
+  <div class="interview"><p class="label">口說版</p><p class="verbal">「汽車關稅這條線我會拆成兩件事看：對加拿大35%是可談判的籌碼，對中國車15年禁令是不可逆的結構封鎖。比亞迪成長寫六年最弱、但在挪威市占破兩成，代表中國車的增量全押在歐洲，歐洲是否跟進數據安全管制是它最大的尾部風險。從中信投資專案的角度，如果要評估台灣車用電子供應鏈的專案，我會把客戶從中國車企轉向日歐車企的轉換成本與時程放進模型。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html" target="_blank">CNBC</a><a href="https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss" target="_blank">BBC</a><a href="https://www.cnbc.com/2027/01/01/chinas-byd-weak-sales-growth-as-competition-intensifies.html" target="_blank">CNBC</a><a href="https://www.ft.com/content/a39a715b-f113-4e21-9c59-83eb1c817cea?syn-25a6b1a6=1" target="_blank">Financial Times</a></div><div><span class="src-label">台灣報導</span><a href="https://ec.ltn.com.tw/article/paper/1784593" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/paper/1784592" target="_blank">自由財經</a><a href="https://www.cna.com.tw/news/acn/202701020133.aspx" target="_blank">中央社</a></div></div>
+</article>
+<article class="article brief">
+  <h3>日圓162.8封關、全年貶約6日圓，國泰世華看164、投機淨部位翻空則干預機率驟升；在中日本人跌破10萬、較2012年高峰減4成，經濟日報估人民幣升值行情接近尾聲</h3>
+  <p class="body">日圓2026年收在約162.8、全年對美元貶約6日圓，日本央行加速正常化但公債殖利率面臨上行壓力、財政負擔加重；在中國的日本人降至90,777人、較2012年150,399人高峰減約4成，反映中國已走出外資代工時代。</p>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://money.udn.com/money/story/5616/9975295" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5616/9976094" target="_blank">經濟日報</a></div><div><span class="src-label">台灣報導</span><a href="https://money.udn.com/money/story/5616/9975510" target="_blank">經濟日報</a><a href="https://www.cna.com.tw/news/aopl/202701020175.aspx" target="_blank">中央社</a></div></div>
+</article>
+
+</section>
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>不動產 / 私募</h2>
+  </div>
+  <article class="article">
+  <h3>台灣人壽920億元投資台灣超巨蛋與高雄澄清湖都更、2026年保險業投資公建創歷史新高 — 民間資金投公建兩年累計7,000億元提前達標，壽險資金正從海外債轉向國內實體資產</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">工商時報報導，在行政院「兆元投資國家發展方案」推動下，2026年（民國115年）保險業投資公共建設預計有2件、金額突破900億元、創歷史新高，兩案皆由台灣人壽投資：台灣超巨蛋770億元、高雄澄清湖都更案150億元。在保險業助攻下，民間資金投資公共建設兩年累計已達7,000億元，提前達成第一階段（114至117年）目標。同一天金管會公布，壽險業2026年11月底淨值驟降至4兆356億元、單月蒸發4,195億元，寫四年最大減額，11月稅前再虧117億元、產壽險全年獲利恐止步4,000億元關前。對照海外，FT報導美國有線電視與私募基金BC Partners重振LIV高爾夫的計畫因沙烏地50億美元投資失利而瓦解，CNBC報導Bain、Blackstone與MUFG年初投資印度黃金貸款業者後，黃金2026年跌17%、寫2013年以來最大跌幅，使這些影子銀行面臨風險。</p><p class="label">解讀</p><p class="body">壽險業一邊淨值單月蒸發4,195億元、一邊砸920億元投國內公建，看似矛盾，實則是同一件事的兩面：美債殖利率5.21%讓海外債券部位出現巨額未實現損失（淨值減損主因），而公共建設屬「不動產與基礎建設」分類、以成本法或收益法評價、不隨利率逐日波動，且有政府政策背書與穩定現金流，正是壽險業在IFRS 17與新清償能力制度下最想要的資產。這代表2027年台灣基建的最大出資人不是銀行或政府，而是被利率逼著回家的壽險資金。</p><p class="label">傳導鏈</p><p class="body">美債殖利率5.21%、壽險海外債券未實現損失擴大 → 11月淨值單月蒸發4,195億元、資本適足壓力 → 壽險業尋求不隨利率波動、有穩定現金流的資產 → 政策鬆綁保險業投公建（兆元投資方案） → 台壽920億元投超巨蛋與都更、保險業公建投資創新高 → 民間公建投資兩年7,000億元提前達標 → 2027年基建、都更、公辦民營案的資金成本由壽險報酬率要求（約4%至5%）定價，而非銀行貸款利率 → 開發資本等基建基金面臨壽險直接投資的競爭，也多了共同投資的LP來源</p><p class="label">結構性</p><p class="body">結構性：IFRS 17與新清償能力制度2026年上路後，壽險資產配置從「賺利差的海外債」轉向「匹配負債存續期間的國內實體資產」是制度性轉變，不會因美債殖利率回落而逆轉。</p><p class="label">矛盾訊號</p><p class="body">壽險業淨值四年最大減額、11月稅前虧117億元，同時卻創歷史新高地投資公建——市場容易解讀為「壽險沒錢了」，但實際上淨值減損是評價面、投資公建是現金流面，兩者不衝突；真正的矛盾是：若美債殖利率續升至5.5%，壽險會不會被迫減持海外債來補資本，反而壓縮投公建的額度。</p><p class="label">分叉情境</p><p class="body">如果2027年美債10年期維持5%以上且新台幣弱勢，則壽險海外部位持續虧損、更多資金被迫轉向國內公建與不動產，2027年保險業公建投資金額再創高（超過1,000億元）、都更與社宅案件搶資金；如果美債殖利率第二季回落至4.5%以下且新台幣升值，則壽險淨值回補、資金重回海外債，國內公建投資回到每年300至500億元的常態。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：12月壽險淨值數字（1月底公布）若再減損超過2,000億元，金管會可能提出資本補強要求；台灣超巨蛋770億元投資的財務結構（權益/債務比、預期報酬率）是觀察壽險公建投資報酬門檻的指標。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：兆元投資方案第二階段目標公布，保險業投公建的比重上限是否再放寬；澄清湖都更案150億元的招商與開工進度，決定「壽險直投都更」模式能否複製到其他縣市。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：壽險業成為台灣基建與都更的主要機構投資人，公建案的資本結構從「銀行聯貸為主」轉為「壽險權益＋銀行聯貸」，基建基金（如開發資本）的角色從主要出資人變成GP/管理人，收費模式從資本利得轉向管理費與績效費。</div></div><p class="label">持續追蹤</p><p class="watch"><span>金管會1月底公布的12月壽險淨值與全年獲利數字</span><span>台灣超巨蛋770億元投資的資本結構與預期報酬率</span><span>兆元投資方案第二階段目標與保險業投公建比重上限調整</span><span>壽險業海外債券部位的避險成本與匯率（新台幣33元）對淨值的影響</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">開發資本會問：壽險直接投資公建對基建基金是競爭還是機會？你會怎麼設計一個讓壽險當LP的基建基金結構（報酬門檻、存續期間、流動性）？中信投資專案會問：高雄澄清湖都更150億元這種案子，怎麼評估——土地成本、容積獎勵、銷售去化、壽險要求的報酬率怎麼進模型？國泰CIM會問：壽險淨值單月蒸發4,195億元是會計問題還是實質問題？IFRS 17下利率上升對資產與負債兩端的影響怎麼抵銷？</p><p class="label">口說版</p><p class="verbal">「台壽920億元投超巨蛋與澄清湖都更，跟壽險業11月淨值蒸發4,195億元，我認為是同一件事的兩面：美債5.21%讓海外債券未實現損失擴大，壽險需要不隨利率波動、又能匹配負債存續期間的資產，公建與都更正好符合。民間公建投資兩年7,000億元提前達標，代表2027年台灣基建的最大出資人是壽險而不是銀行。從開發資本基建投資的角度，這意味著壽險既是競爭者也是最大的潛在LP，基金結構要設計成壽險能接受的4%至5%穩定報酬門檻。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.ctee.com.tw/news/20270102700603-430503" target="_blank">工商時報</a><a href="https://money.udn.com/money/story/5613/9974049" target="_blank">經濟日報</a><a href="https://www.ft.com/content/e127fbc7-1ce8-4d12-86cf-592f4e77b16e?syn-25a6b1a6=1" target="_blank">Financial Times</a><a href="https://www.cnbc.com/2026/12/31/india-gold-loan-bain-blackstone.html" target="_blank">CNBC</a></div><div><span class="src-label">台灣報導</span><a href="https://www.ctee.com.tw/news/20270102700603-430503" target="_blank">工商時報</a><a href="https://money.udn.com/money/story/5613/9974049" target="_blank">經濟日報</a></div></div>
+</article>
+<article class="article">
+  <h3>另類資產2027年分裂：SPAC重回機器人公司上市捷徑、2026年新增近190家獨角獸 vs 避險基金寫2022年以來最差年、激進放空者復甦、Blue Whale減碼輝達 — 私募估值與公開市場定價的落差正在拉大</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">TechCrunch統計2026年新增近190家獨角獸、SPAC合併重新成為機器人公司偏好的上市路徑，美國政府年底前再入股一家AI新創（FAA與Air Space Intelligence達成最多10%股權協議），輝達自2023年以來已投資超過100家AI新創。另一端，FT報導避險基金2026年在AI回檔中「被打得精疲力竭」、寫2022年科技股拋售以來最差表現，激進放空者迎來復甦、被鎖定公司股價出現2022年以來最大跌幅；英國億萬富翁Peter Hargreaves的Blue Whale基金因輝達未來表現不確定而減碼；索羅斯把家族辦公室控制權交給開放社會基金會並計畫更名，是其組織十多年來最大變動。CNBC則指比特幣2027年預測從25,000到150,000美元分歧極大，Kalshi因違反華盛頓州博弈法禁制令被判藐視法庭、24州聯手挑戰CFTC預測市場規則，川普簽署法案禁止預測市場押注戰爭與死亡。</p><p class="label">解讀</p><p class="body">2026年是「私募估值還在漲、公開市場已經在跌」的一年：190家新獨角獸與SPAC回歸代表一級市場的AI樂觀仍在，但避險基金最差年、放空者復甦、輝達-27%代表二級市場已經在為AI ROI打折。這個落差最終只有兩種收斂方式：一級市場下一輪募資down round，或二級市場重新上修——從Blue Whale減碼輝達、JPMorgan M&A主管說AI基建支出2027年觸頂的訊號看，前者機率更高。SPAC回歸本身就是一級市場急著在窗口關閉前變現的訊號。</p><p class="label">傳導鏈</p><p class="body">AI一級市場估值高企（190家獨角獸）→ 急於變現的公司選擇SPAC捷徑 → 公開市場對AI ROI存疑、避險基金與放空者押注回檔 → 新上市AI公司破發率上升 → 後續募資down round、獨角獸估值重估 → 私募基金（PE/VC）2027年分配（distribution）再度不足、LP對私募「疲乏」加深 → 資金轉向流動性高、與AI脫鉤的標的（能源、基建、實體資產） → 台灣壽險、退休基金等LP對海外私募配置趨於保守</p><p class="label">週期性</p><p class="body">週期性為主：一二級市場估值落差是每次科技周期高峰的典型現象（2000、2021均出現），但「政府入股新創」與「SPAC重返」疊加，顯示這一輪的出場機制比前幾輪更依賴政策與金融工程，收斂過程可能更劇烈。</p><p class="label">矛盾訊號</p><p class="body">一級市場190家新獨角獸、輝達投資百家新創、政府入股AI公司 vs 二級市場避險基金最差年、放空者復甦、Blue Whale減碼輝達——同一個AI主題在兩個市場得到相反定價，其中一個必然是錯的。</p><p class="label">分叉情境</p><p class="body">如果2027年第一季AI相關IPO/SPAC破發率超過50%、且輝達1月底財報資本支出指引下修，則獨角獸估值重估潮在第二季展開、VC募資金額年減30%以上；如果台積電1月14日法說與輝達財報維持資本支出成長20%以上，則二級市場重新上修、一二級落差由公開市場向上收斂，SPAC與IPO窗口在上半年保持開放。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：1月SPAC與AI新創上市案的首日表現與破發率；輝達1月底財報前，避險基金對AI部位的淨曝險是否續降。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：2026年190家獨角獸中有多少在2027上半年進行down round；PE/VC對LP的分配率是否從2025至2026年的低點回升，決定LP是否續投私募。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：AI周期若重演2000年模式，一級市場估值修正30%至50%、整併潮出現，倖存者成為下一個十年的平台公司；私募基金的商業模式從「估值上漲」轉向「營運改善與現金流」。</div></div><p class="label">持續追蹤</p><p class="watch"><span>1月AI新創IPO與SPAC合併的首日報酬與破發率</span><span>輝達1月底財報的資本支出指引與客戶集中度</span><span>PE/VC 2026年全年分配率（distribution to paid-in）</span><span>避險基金對科技股的淨曝險變化與放空部位</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">中信MA投資專案會問：私募股權與避險基金在2027年誰比較有機會？一二級市場估值落差怎麼收斂？如果你是LP，現在會加碼還是減碼私募？富邦證券投行組會問：SPAC回歸對台灣企業赴美上市有什麼啟示？台灣公司適不適合走SPAC路徑？國泰CIM會問：避險基金寫最差年、放空者復甦，對多空策略與市場中性策略的配置含義是什麼？</p><p class="label">口說版</p><p class="verbal">「2026年最值得注意的矛盾是一級市場新增190家獨角獸、SPAC重返，但二級市場避險基金寫2022年以來最差、放空者復甦、連長期看多的Blue Whale都減碼輝達——同一個AI主題在兩個市場得到相反定價。我判斷收斂方向是一級市場向下，因為SPAC回歸本身就是急著在窗口關閉前變現的訊號。從中信投資專案評估私募基金的角度，我會優先看GP的分配紀錄而非帳面IRR，並把2027年上半年AI新創破發率當作一級市場重估的領先指標。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.ft.com/content/90747535-c5b4-4a80-871f-792f4df55066?syn-25a6b1a6=1" target="_blank">Financial Times</a><a href="https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/" target="_blank">TechCrunch</a><a href="https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/" target="_blank">TechCrunch</a><a href="https://www.ft.com/content/54b703a2-39d9-42c5-94cc-7222caf99e3a?syn-25a6b1a6=1" target="_blank">Financial Times</a><a href="https://www.ft.com/content/6b43b126-0350-429c-9fa6-9a0aaa8ca6d7?syn-25a6b1a6=1" target="_blank">Financial Times</a></div></div>
+</article>
+<article class="article">
+  <h3>台灣房市（持續追蹤）— 賴正鎰：再盤整2年、2028大選後築底，央行鬆綁是「水龍頭開一半」；外國買家結構變化：美國人2025年買進近萬坪建物躍居第一、開曼群島買走2.23萬坪土地、港馬6年掃逾一座101樓地板面積</h3>
+  <p class="kind">持續追蹤中</p>
+  <p class="label">發生什麼事</p><p class="body">鄉林集團董事長賴正鎰指2027年房市除看央行臉色更要看營造成本，央行年底升息半碼卻大幅鬆綁信用管制等於「貸款水龍頭已打開一半」，若持續放寬推案總銷微增10%，呈「雙北量平價微揚、其他地區量平價穩」，整體再盤整2年、2028年大選後築底回暖。永慶統計台北市近一年成屋交易量前十大生活圈，中山區林森北路生活圈247件奪冠、大安區東區商圈184件第二、大安區3個生活圈上榜。自由財經彙整內政部統計：2025年美國躍居台灣建物最大外國買家、買進約9,893.55坪（相當0.76棟陶朱隱園），英屬開曼群島買走2.23萬坪土地、占外國人購地3.39萬坪的近三分之二，香港與馬來西亞則是2020至2025年累計前兩大國外買家。行政院公告公益出租人三大租稅優惠延長至2032年1月12日。</p><p class="label">關鍵數據</p><p class="body">推案總銷微增10%、盤整2年；林森北路生活圈247件居冠；美國人買進9,893.55坪建物、開曼群島2.23萬坪土地；公益出租人優惠延至2032年</p><p class="label">解讀</p><p class="body">「開曼群島買走2.23萬坪土地」實際上是企業（多為台商回流或外資法人）以境外公司名義購置工業與商業用地，反映的是AI供應鏈擴產需求而非住宅投資；「美國人成最大建物買家」則與美國企業在台設點、台美雙重國籍者回流有關。換言之，台灣不動產的外資需求正在從「港澳移民買住宅」轉向「法人買廠辦與土地」，這與PCB業3,500億元擴廠、壽險投公建是同一個結構——資金流向生產性不動產，住宅市場則要等2028年之後。</p><p class="label">傳導鏈</p><p class="body">AI供應鏈擴產（PCB 3,500億元、成熟製程三雄）→ 境外公司（開曼）大量購置工業用地、美商在台設點 → 商用與工業不動產需求強、住宅需求受信用管制與利率壓抑 → 住宅市場量平價穩、盤整至2028年 → 央行逐步鬆綁但升息半碼抵銷部分效果 → 建商推案微增10%、營造成本成為毛利關鍵 → 商用不動產與工業地產成為壽險、REITs、私募的主要標的</p><p class="label">分叉情境</p><p class="body">如果央行3月續鬆綁信用管制且升息僅半碼，則2027年住宅交易量回升10%至15%、價格持平；如果美債殖利率帶動台灣利率上行超過1碼且股市續跌、財富效果消失，則交易量再縮、部分建商現金流壓力浮現。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：央行第一季理監事會（3月）是否再升半碼及信用管制是否續鬆綁；1月六都買賣移轉棟數是否延續年底回溫。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：工業地產與廠辦租金是否因PCB、半導體擴廠續漲；住宅預售市場在股市震盪後的去化率。</div></div>
+  <div class="interview"><p class="label">口說版</p><p class="verbal">「台灣房市我會分成兩個市場看：住宅市場依賴正鎰的判斷要再盤整兩年、等2028年大選後築底，央行鬆綁是水龍頭開一半；但商用與工業不動產完全不同，開曼群島公司2025年買走2.23萬坪土地、占外國人購地近三分之二，這是AI供應鏈擴產的需求。對中信不動產投資專案來說，2027年的機會在廠辦與工業地產，住宅要等利率與大選兩個變數落地。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.ctee.com.tw/news/20270101700836-430201" target="_blank">工商時報</a><a href="https://ec.ltn.com.tw/article/breakingnews/5687459" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/breakingnews/5687463" target="_blank">自由財經</a><a href="https://www.ctee.com.tw/news/20270102700399-430503" target="_blank">工商時報</a></div><div><span class="src-label">台灣報導</span><a href="https://www.ctee.com.tw/news/20270101700836-430201" target="_blank">工商時報</a><a href="https://ec.ltn.com.tw/article/breakingnews/5687464" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690066" target="_blank">自由財經</a></div></div>
+</article>
+
+</section>
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>AI / 半導體</h2>
+  </div>
+  <article class="article">
+  <h3>《2026年出口管制現代化法案》1月2日自動生效、新加坡起訴Megaspeed 1.62億美元輝達伺服器案、中芯聯合創辦人承認與台積差距拉大至5至6年 — 台積電1月14日法說成為台股44K或35K的分水嶺</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">美國國會在輝達風波後通過的《2026年出口管制現代化法案》（Export Controls Modernization Act of 2026），川普在元旦期限前既未簽署也未否決，法案於周六（1月2日）自動生效，旨在限制中國取得先進AI晶片，川普曾警告法案會損害美中關係，CNBC指這將考驗去年底延長六個月的美中貿易休兵。新加坡成為首個在輝達晶片醜聞中提告的國家，起訴前輝達客戶Megaspeed共謀轉移576台、價值1.6184億美元的輝達伺服器（涉嫌犯罪所得），該公司前高層與黃仁勳的婚外情是醜聞源頭。中芯國際聯合創辦人謝志峰表示，受設備進出口限制影響，中國晶片製造與台積電差距已從最接近時的1年擴大至5至6年，台積電優勢仍在增強；路透則報導黃仁勳請辭又回任後輝達對AI市場掌控力鬆動、客戶願意考慮對手晶片、Google可望受惠，輝達2026年跌逾27%、市值從5兆滑至3.2兆美元，第四季暴跌41%。台股端：台積電1月14日法說會被視為AI景氣多空分水嶺，法人推演三情境——若財報、展望與資本支出優於預期，台股挑戰半年線甚至44K前高；若不如預期最差恐下探35K；高盛喊台積電目標價5,000元，台積電2330在台全年漲38.71%但ADR投資人報酬因匯率出現落差。</p><p class="label">解讀</p><p class="body">出口管制法案生效的真正意義，是把對中國的晶片管制從「行政部門可隨時鬆緊的談判籌碼」變成「國會立法、總統不簽也生效的結構性限制」，這是美中科技脫鉤不可逆的一步；中芯自承差距5至6年，等於承認管制有效，也意味著中國會加倍投入成熟製程與自研AI晶片。對台積電而言這是護城河加深，但對輝達則是雙面刃——中國市場被立法封死、同時客戶因黃仁勳風波開始分散採購，Google TPU、博通ASIC受惠。1月14日法說的關鍵不是第四季數字，而是2027年資本支出是否維持成長，因為那決定了整個台灣AI供應鏈的2027年營收能見度。</p><p class="label">傳導鏈</p><p class="body">出口管制法案1月2日生效 → 對中AI晶片出口從行政裁量變為法律限制、輝達中國營收歸零預期固化 → 中國加碼成熟製程與自研晶片、中芯承認差距5至6年 → 台積電先進製程護城河加深、高盛喊5,000元 → 但輝達客戶分散採購（Google TPU、博通ASIC、OpenAI自研）→ 台積電客戶結構從輝達集中轉向多元，議價力反而提升 → 1月14日法說2027資本支出指引決定台股走44K或35K → 北京反制（稀土、實體清單）是尾部風險</p><p class="label">結構性</p><p class="body">結構性：國會立法形式的出口管制不會因美中貿易休兵延長而撤銷，中國晶片業與台積電的5至6年差距在設備禁令下只會擴大，不會收斂。</p><p class="label">矛盾訊號</p><p class="body">高盛喊台積電5,000元、四大外資看好供應鏈 vs 法人最差情境台股35K、外資2026年賣超3.51兆元——外資研究部看多、外資交易部賣出，說明目前台股的壓力來自資金面（美元強、Fed升息）而非基本面（台積電訂單），這個矛盾要等1月14日法說的資本支出指引才會解開。</p><p class="label">分叉情境</p><p class="body">如果1月14日台積電指引2027年資本支出年增15%以上、先進製程漲價5%至10%落實，則台股在美伊戰火消化後挑戰42,000至44,000，外資回補；如果資本支出持平或下修、且北京以稀土出口管制反制法案，則台股測試36,000至37,000，AI供應鏈評價倍數再壓縮15%至20%。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：1月14日法說前台股在美伊戰火與法說預期間拉鋸，台積電ADR與2330溢價率是外資態度的即時指標；北京對法案的反制措施一周內可能出台。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：輝達客戶分散採購是否反映在台積電第一季客戶集中度下降；Megaspeed案審理揭露的晶片走私路徑是否引發更多國家跟進起訴，影響東南亞AI資料中心投資。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：美中晶片脫鉤立法化，全球形成兩套AI算力供應鏈，台積電在美國陣營的獨占地位強化但地緣政治風險溢價同步上升；中國成熟製程產能過剩外溢，衝擊聯電、力積電的傳統業務，迫使其轉向先進封裝與矽光子（成熟製程三雄已在轉型）。</div></div><p class="label">持續追蹤</p><p class="watch"><span>1月14日台積電法說：2027年資本支出指引、先進製程漲價幅度、客戶集中度</span><span>北京對出口管制法案的反制措施（稀土、實體清單、不可靠實體）</span><span>Megaspeed案審理進度與其他國家是否跟進起訴晶片走私</span><span>台積電ADR溢價率與外資每日買賣超</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">富邦證券投行組會問：出口管制立法化對台灣半導體公司赴美上市或ADR發行有什麼影響？投資人會不會要求更高的地緣風險折價？國泰CIM會問：高盛喊5,000元但外資賣超3.51兆元，你怎麼解讀研究部與交易部的分歧？中信投資專案會問：如果要評估一個東南亞AI資料中心投資案，Megaspeed案揭露的晶片來源合規風險怎麼盡職調查？開發資本會問：成熟製程三雄轉型先進封裝與矽光子，這類轉型專案的產能投資報酬怎麼估？</p><p class="label">口說版</p><p class="verbal">「出口管制法案1月2日生效最重要的意義，是把對中晶片管制從行政部門的談判籌碼變成國會立法、總統不簽也生效的結構性限制，這是脫鉤不可逆的一步，中芯自己承認差距拉大到5至6年就是最好的證據。對台積電是護城河加深，高盛喊5,000元有道理，但外資2026年賣超3.51兆元說明目前壓力在資金面而非基本面。我會把1月14日法說的2027年資本支出指引當作分水嶺：年增15%以上台股挑戰44K，持平或下修就看35K。從富邦投行的角度，地緣風險立法化會讓台灣半導體公司海外籌資的風險折價永久上升。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cnbc.com/2026/12/29/chip-export-bill-us-china.html" target="_blank">CNBC</a><a href="https://www.cnbc.com/2026/12/28/singapore-megaspeed-charges-nvidia-servers.html" target="_blank">CNBC</a><a href="https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo?at_medium=RSS&at_campaign=rss" target="_blank">BBC</a><a href="https://www.ft.com/content/6b43b126-0350-429c-9fa6-9a0aaa8ca6d7?syn-25a6b1a6=1" target="_blank">Financial Times</a></div><div><span class="src-label">台灣報導</span><a href="https://www.ctee.com.tw/news/20270102700534-430701" target="_blank">工商時報</a><a href="https://www.cna.com.tw/news/aopl/202701020104.aspx" target="_blank">中央社</a><a href="https://www.cna.com.tw/news/ait/202612290143.aspx" target="_blank">中央社</a><a href="https://money.udn.com/money/story/5607/9975454" target="_blank">經濟日報</a><a href="https://www.ctee.com.tw/news/20270102700051-430201" target="_blank">工商時報</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690157" target="_blank">自由財經</a></div></div>
+</article>
+<article class="article">
+  <h3>AI大監管元年同日開跑：紐約RAISE法1月1日生效（重大事件72小時通報）、準議長傑福瑞斯喊暫停先進模型、眾院2月傳喚馬斯克/Amodei/Altman/祖克柏、中國公布首部AI綜合法草案、歐盟檢討著作權法 — 監管從「軟性自律」轉為「硬法＋國會聽證」</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">紐約州《負責任AI安全與教育法》（RAISE Act）1月1日生效，OpenAI、Anthropic、Google、Meta等六大前沿AI實驗室須在重大安全事件發生後72小時內通報、發布新模型或大改版時公布透明度報告，伊利諾州類似法律同步生效。即將接任眾議院議長的民主黨人傑福瑞斯接受FT專訪，公開支持大幅放緩先進AI模型研發、甚至在建立安全保障前暫停，稱優先事項是「美國人民與人類的安全」；眾院能源與商業委員會準主席Pallone宣布2月傳喚馬斯克、Amodei、Altman、祖克柏等前沿AI執行長作證。中國同日公布首部AI綜合性法律草案，呼籲開發者「控制極端風險」；歐盟執委會計畫檢討著作權法以確保出版商與音樂人在AI時代獲得公平回報。背景是2026年底連串事件：Google承認Gemini 4 Hydrogen與Carbon模型程式碼遭竊並向SEC認定為重大事件、微軟AI執行長蘇雷曼預測2027年可能發生嚴重AI失控事件、AI教父辛頓呼籲比照藥品監管、Anthropic因Claude Desktop數據收集測試引發隱私反彈後終止測試、SpaceX被指未經授權用Anthropic模型訓練Grok。自由財經整理六位AI大咖2027預言：白領任務自動化、AI代理人失控釀災、也有大空頭直言泡沫將破。</p><p class="label">解讀</p><p class="body">這是第一次美國（州法＋國會多數黨）、中國（綜合法草案）、歐盟（著作權檢討）三大法域在同一周對AI祭出硬性規範，而且方向一致——從「鼓勵創新」轉向「管控極端風險」。對市場的含義不是AI需求消失，而是「合規成本」與「發布節奏」成為新變數：72小時通報與透明度報告會拉長模型迭代周期，國會2月聽證會對資本支出的政治壓力（民主黨原本就以AI資料中心延遲為選戰議題）可能讓超大規模業者在財報上更保守。真正的結構變化是：AI安全事件（Gemini程式碼遭竊）從技術新聞變成SEC重大事件與國會聽證題材，資安與合規支出成為AI資本支出中成長最快的一塊。</p><p class="label">傳導鏈</p><p class="body">紐約RAISE法生效＋國會民主黨多數＋2月聽證 → 前沿實驗室合規成本上升、模型發布周期拉長 → 超大規模業者資本支出指引趨於保守（政治壓力） → AI基建供應鏈（台積電、PCB、記憶體）2027年能見度下修風險 → 資安、合規、AI治理工具需求暴增（資安股逆勢創高）→ 中國同步立法、歐盟檢討著作權 → 全球AI發展從「速度競賽」轉向「合規競賽」，領先者優勢因監管門檻反而固化 → 台灣AI供應鏈需從「出貨量」轉向「資安認證與合規能力」爭取訂單</p><p class="label">結構性</p><p class="body">結構性：州法已生效、國會由主張暫停的民主黨控制、中歐同步立法，AI監管框架一旦建立就只會加嚴不會撤銷，這與2026年上半年「去監管」環境是根本性的轉向。</p><p class="label">矛盾訊號</p><p class="body">傑福瑞斯喊暫停先進模型 vs 同一周OpenAI不排除自建晶圓廠、Oracle借157億美元買OpenAI晶片、SpaceX 120萬顆Blackwell運轉、馬斯克稱Grok 5僅11天訓練完成——政治端要踩煞車，產業端油門踩到底，兩者的時間差就是2027年AI股波動的來源。</p><p class="label">分叉情境</p><p class="body">如果2月國會聽證後民主黨推動聯邦層級AI安全法且超大規模業者第一季資本支出指引下修，則AI基建供應鏈評價再壓縮20%、資安股成為唯一受惠族群；如果聽證流於政治表演、聯邦立法卡在參院、且州法合規成本被證明可控（每家年增數千萬美元級），則市場在第二季回到以資本支出與ROI為主的定價，監管成為背景雜音。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：RAISE法生效後第一個被通報的「重大安全事件」是什麼、哪家公司；2月聽證會名單與議題設定；超大規模業者1月底財報對監管的表態。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：聯邦AI安全立法是否進入委員會審查；中國AI綜合法草案定稿版對「極端風險」的定義是否限制開源模型出口；歐盟著作權檢討對AI訓練資料授權費的規範。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：AI產業從自律走向許可制（類似藥品或金融），前沿模型開發集中於能負擔合規成本的5至6家公司，新創轉向應用層；資安與AI治理成為獨立的兆元級產業。</div></div><p class="label">持續追蹤</p><p class="watch"><span>RAISE法生效後第一起72小時通報事件</span><span>2月眾院聽證會出席名單與民主黨聯邦立法草案</span><span>超大規模業者1月底財報對資本支出與監管的表態</span><span>中國AI綜合法定稿與歐盟著作權檢討時程</span><span>資安股（Palo Alto等）相對AI硬體股的表現</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">國泰CIM會問：AI監管趨嚴對科技股評價的影響是一次性折價還是持續壓力？資安股是否應該從科技股配置中獨立出來？中信投資專案會問：投資AI應用新創時，合規成本怎麼估？RAISE法72小時通報對新創的營運負擔是什麼？富邦投行會問：AI公司IPO時，監管風險要在公開說明書怎麼揭露？會不會影響承銷定價？開發資本會問：AI資料中心基建投資案中，監管導致的資本支出延遲怎麼反映在現金流模型？</p><p class="label">口說版</p><p class="verbal">「1月1日是AI監管元年的起點：紐約RAISE法生效要求72小時通報、準議長傑福瑞斯喊暫停先進模型、眾院2月傳喚四大執行長，同一周中國公布首部AI綜合法草案、歐盟檢討著作權——三大法域第一次方向一致地踩煞車。但同一周產業端的油門踩到底：OpenAI不排除自建晶圓廠、Oracle借157億美元買晶片。這個時間差就是2027年AI股波動的來源。從國泰CIM配置的角度，我會把資安股從科技股中獨立出來，因為Gemini程式碼遭竊被認定為SEC重大事件，代表資安已從成本變成監管義務，是AI資本支出中唯一不受政治壓力影響反而受惠的一塊。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html" target="_blank">CNBC</a><a href="https://www.ft.com/content/9d9681ef-65b3-48aa-8d2e-a9081c545b38?syn-25a6b1a6=1" target="_blank">Financial Times</a><a href="https://www.ft.com/content/7d4760de-a28f-4aba-804f-4adae6beb946?syn-25a6b1a6=1" target="_blank">Financial Times</a><a href="https://www.cnbc.com/2026/12/29/house-democrats-ai-hearing-musk-altman-zuckerberg.html" target="_blank">CNBC</a><a href="https://www.ft.com/content/cdfa4334-6bc9-40e4-bce1-748165357bf0?syn-25a6b1a6=1" target="_blank">Financial Times</a></div><div><span class="src-label">台灣報導</span><a href="https://www.cna.com.tw/news/ait/202701010222.aspx" target="_blank">中央社</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690319" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/paper/1784594" target="_blank">自由財經</a><a href="https://www.cna.com.tw/news/ait/202612310013.aspx" target="_blank">中央社</a></div></div>
+</article>
+<article class="article">
+  <h3>AI資本支出進入「供應商融資＋垂直整合＋上太空」階段：Oracle向博通借157億美元買OpenAI自研晶片、OpenAI不排除自建晶圓廠、FCC放行Starcloud 8.8萬顆衛星、SpaceX 120萬顆Blackwell運轉、大摩估鍺需求2040年暴增2,451%</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">《The Information》報導Oracle已安排向博通借款近160億美元（CNBC報15.7億美元級為157億美元），用以採購OpenAI自行設計的客製化Jalapeño晶片再租給OpenAI，這是OpenAI首度採用供應商融資安排、可降低推論對輝達的依賴；OpenAI硬體副總裁受訪稱隨著AI設計晶片能力提升，不排除未來自建晶圓廠走向徹底垂直整合。美國FCC年底核准輝達投資的新創Starcloud部署最多8萬8,000顆衛星建置太空資料中心網路，是繼SpaceX百萬顆衛星計畫後第二起核准案；SpaceX同時申請部署605顆月球通訊衛星，馬斯克透露SpaceX資料中心已有120萬顆Blackwell運轉（約100萬顆GB300），並稱Grok 5僅花11天訓練、評測超越Gemini。MoneyDJ引述統計全球太空產業2026年籌資額達前一年8倍；摩根士丹利提醒太空硬體對「鍺」的需求2040年恐暴增2,451%、遠超全球供給。JPMorgan全球M&A主管Bouckaert則預期AI基建支出2027年達「最高速度」後觸頂；馬斯克淡化SpaceX未經授權使用Anthropic模型訓練Grok的指控。台灣端：台新證券指太空算力為台灣科技業開拓新藍海，鴻海、緯創、英業達被點名受惠Grok 5。</p><p class="label">解讀</p><p class="body">Oracle借博通的錢買OpenAI的晶片再租給OpenAI——這個三角結構是AI資本支出進入「供應商融資」階段的標誌，與2000年電信泡沫時期設備商融資電信商的模式高度相似：需求方（OpenAI）現金流不足以支撐資本支出，於是由供應鏈（博通）提供信用、中介（Oracle）承擔資產負債表風險。這不代表AI需求是假的，但代表資本支出的融資結構正在變得脆弱，一旦推論需求成長不如預期，信用風險會沿著博通→Oracle→OpenAI的鏈條傳遞。太空資料中心與月球衛星則是另一個訊號：地面電力與土地限制已經真實到讓資本願意押注尚未商業化的太空算力，這同時是AI需求強勁的證據，也是資本過剩的證據。</p><p class="label">傳導鏈</p><p class="body">OpenAI推論需求超過自身現金流 → 博通供應商融資、Oracle資產負債表中介（157億美元） → OpenAI自研晶片＋不排除自建晶圓廠，降低對輝達依賴 → 輝達客戶集中度下降、議價力轉向台積電與博通 → 地面資料中心電力與土地限制 → FCC放行8.8萬顆衛星太空資料中心、太空產業籌資8倍 → 鍺、低軌衛星零組件、散熱與PCB需求新增長線 → 台灣供應鏈（鴻海、緯創、英業達、PCB、散熱）受惠但客戶融資結構風險上升 → JPMorgan預期2027年AI基建支出觸頂，供應商融資鏈條是第一個壓力點</p><p class="label">結構性</p><p class="body">週期性為主、結構性為輔：供應商融資是每輪科技資本支出周期後段的典型特徵（週期性），但AI晶片設計去輝達化與算力向太空延伸是不會逆轉的結構轉變。</p><p class="label">矛盾訊號</p><p class="body">JPMorgan M&A主管說AI基建支出2027年觸頂 vs 同一周Oracle借157億美元、FCC放行8.8萬顆衛星、SpaceX 120萬顆Blackwell、PCB業3,500億元史上最大擴廠——頂部訊號與加碼訊號並存，歷史上這種組合通常出現在周期最後12至18個月。</p><p class="label">分叉情境</p><p class="body">如果OpenAI 2027年營收成長維持翻倍且Jalapeño晶片推論成本降30%以上，則供應商融資模式被驗證、更多雲端業者複製（博通、台積電直接受惠）、台灣ASIC供應鏈（世芯等）營收再上一層；如果OpenAI營收不如預期、Oracle信用評等被調降，則供應商融資鏈條收縮、AI資本支出2027下半年下修15%至25%，台灣AI供應鏈面臨砍單。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：Oracle信用利差與評等展望是供應商融資風險的即時指標；台積電1月14日法說是否提及ASIC客戶佔比上升；CES 2027（1月初）太空算力與人形機器人的訂單能見度。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：OpenAI是否公布自建晶圓廠計畫或與台積電的長期產能協議；Starcloud首批衛星發射時程；博通ASIC營收是否反映Oracle訂單。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：AI算力供應鏈從輝達獨大轉向「輝達＋ASIC＋自研」三分天下，台積電作為共同代工廠議價力最大化；太空資料中心若在2028至2030年商業化，低軌衛星、鍺、抗輻射晶片成為新的供應鏈主軸；供應商融資若出問題，AI資本支出周期以信用事件而非需求放緩的形式結束。</div></div><p class="label">持續追蹤</p><p class="watch"><span>Oracle信用利差與評等機構對其資產負債表的評論</span><span>OpenAI 2027年營收目標與Jalapeño晶片量產時程</span><span>Starcloud與SpaceX太空資料中心首批衛星發射進度</span><span>博通ASIC業務營收與客戶集中度</span><span>鍺、低軌衛星關鍵零組件價格</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">中信投資專案會問：Oracle借博通的錢買OpenAI的晶片再租回去，這個結構的信用風險怎麼分析？跟2000年電信設備商融資有什麼異同？開發資本會問：太空資料中心是基建還是科技投機？如果要評估低軌衛星地面站投資案，IRR假設怎麼設？國泰CIM會問：AI資本支出觸頂訊號與加碼訊號並存，你怎麼判斷周期位置？配置上怎麼應對？富邦投行會問：OpenAI若自建晶圓廠，對台積電與台灣半導體IPO案的影響？</p><p class="label">口說版</p><p class="verbal">「Oracle向博通借157億美元買OpenAI的晶片再租給OpenAI，這個三角結構是AI資本支出進入供應商融資階段的標誌，跟2000年電信設備商融資電信商的模式很像——需求方現金流不夠，由供應鏈提供信用、中介承擔資產負債表風險。同一周FCC放行8.8萬顆衛星太空資料中心、SpaceX 120萬顆Blackwell運轉，但JPMorgan說2027年資本支出觸頂，頂部訊號與加碼訊號並存，歷史上通常是周期最後12到18個月。從中信投資專案的角度，我會把Oracle的信用利差當作整個AI供應鏈的領先指標，因為這輪周期如果結束，會以信用事件而非需求放緩的形式出現。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html" target="_blank">CNBC</a><a href="https://www.cnbc.com/2026/12/14/ai-infrastructure-ceiling-jpmorgan-ma-chief.html" target="_blank">CNBC</a><a href="https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/" target="_blank">TechCrunch</a></div><div><span class="src-label">台灣報導</span><a href="https://www.cna.com.tw/news/ait/202612300107.aspx" target="_blank">中央社</a><a href="https://www.cna.com.tw/news/ait/202701010032.aspx" target="_blank">中央社</a><a href="https://money.udn.com/money/story/5612/9975492" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5612/9976037" target="_blank">經濟日報</a><a href="https://www.cna.com.tw/news/ait/202612310221.aspx" target="_blank">中央社</a><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=28fe588b-0589-4110-87d9-50eca59effc3&utm_source=3757182657962637571867&utm_medium=RSS" target="_blank">MoneyDJ</a></div></div>
+</article>
+<article class="article">
+  <h3>AI時代資安戰（持續追蹤）— Plaud錄音裝置AWS遭未授權存取波及台灣用戶、3.5億支iPhone面臨繞過驗證的新攻擊、法國年底網攻驟增、Woolworths網攻損失6.47億美元、加密貨幣遭駭91億美元創紀錄；台灣14金控組資安論壇、券商增資744億元部分用於資安、智邦智易搶後量子密碼商機</h3>
+  <p class="kind">持續追蹤中</p>
+  <p class="label">發生什麼事</p><p class="body">AI錄音裝置業者Plaud爆發資安事件，AWS雲端儲存空間部分遭未授權存取、涉及客戶錄音、逐字稿與AI摘要，已有台灣用戶受影響；資安研究人員警告駭客從新漏洞研發工具，可繞過簡訊驗證與安全金鑰直接登入帳號，危及全球約3.5億支未更新iOS的iPhone；法國重要公私機構2026年底遭遇一波網攻，專家指AI大幅降低攻擊難度與成本；澳洲Woolworths稱網攻損失6.47億美元；CNBC統計2026年加密貨幣遭駭損失增至91億美元、較前一年增逾兩倍、幣安占大宗，四起亞洲銀行攻擊造成約2,000萬美元未授權轉帳。台灣端：金融總會理事長董瑞斌12月30日召集14家金控資安長成立「金融資訊安全論壇」建立決策層級聯防；截至2026年10月17家券商增資744億元（2025年全年僅52.6億元、約14倍）以支應資安升級；美國CNSA 2.0資安規範2027年啟動帶動後量子密碼學（PQC）需求，智邦、智易、聯發科受惠；台灣資安業者奧義智慧描述「企業求救速度快到專家來不及救援」、攻防走向「AI打AI」。日月光高雄廠獲半導體業首家工業資安ML3認證。</p><p class="label">關鍵數據</p><p class="body">加密貨幣遭駭91億美元（+逾兩倍）；3.5億支iPhone風險；Woolworths損失6.47億美元；券商增資744億元（14倍）；14金控資安論壇</p><p class="label">解讀</p><p class="body">2026年底到2027年初的資安事件有一個共同點：攻擊成本因AI而崩跌，防禦成本因合規而暴漲，這個剪刀差正在重塑金融業的資本配置——券商增資14倍、14金控組聯防、壽險公會擴大理賠數位化的同時，每一塊錢的數位化投資都要配一塊錢的資安投資。對投資人而言，資安已從「IT成本項」變成「資本適足率項」，金管會對資安的要求實質上是對金融業的額外資本要求。PQC（後量子密碼）則是下一個結構性需求，美國CNSA 2.0從2027年啟動，台灣網通業是少數直接受惠的製造端。</p><p class="label">傳導鏈</p><p class="body">AI降低攻擊成本（法國、Plaud、iPhone漏洞）→ 金融、零售、加密貨幣損失創紀錄 → 監管要求資安投資（金管會、CNSA 2.0、歐盟CRA）→ 券商增資744億元、14金控聯防、壽險數位化配套 → 金融業ROE被資安與合規支出稀釋0.5至1個百分點 → 資安服務商、PQC網通設備（智邦、智易）、工業資安認證（日月光ML3）需求結構性成長 → 資安股在AI硬體股回檔中逆勢創高（Palo Alto）</p><p class="label">分叉情境</p><p class="body">如果2027上半年台灣出現一起金控級重大資安事件（如亞洲銀行2,000萬美元未授權轉帳規模），則金管會強制提高資安資本計提、券商銀行增資潮擴大、資安股評價再上修；如果聯防機制有效、無重大事件，則資安支出從「緊急補強」轉為「常態預算」，成長率從2026年的爆發回到15%至20%的穩態。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：Plaud事件台灣受影響用戶規模與金管會是否對金融業使用第三方AI工具發布指引；iPhone漏洞是否出現大規模帳號盜用。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：金融資安論壇是否推出跨金控情資共享機制；CNSA 2.0啟動後PQC設備訂單是否反映在智邦、智易第一季營收；歐盟CRA倒數對台灣檢測業者（檢測雙雄）的驗證商機。</div></div>
+  <div class="interview"><p class="label">口說版</p><p class="verbal">「資安在2027年已經不是IT成本，而是資本適足率的一部分：17家券商增資744億元、是2025年的14倍，14家金控成立決策層級的資安論壇，這代表每一塊錢的數位化投資都要配一塊錢的資安投資，金融業ROE會被稀釋0.5到1個百分點。AI讓攻擊成本崩跌、合規讓防禦成本暴漲，這個剪刀差是結構性的。從元大法金的角度，企業客戶的資安貸款與保險需求會是2027年新的業務線；從國泰CIM的角度，PQC後量子密碼是下一個需求，美國CNSA 2.0今年啟動，智邦、智易是台灣少數直接受惠的製造端。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cnbc.com/2026/12/31/crypto-hack-losses-2026.html" target="_blank">CNBC</a><a href="https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss" target="_blank">BBC</a><a href="https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html" target="_blank">CNBC</a><a href="https://techcrunch.com/2026/12/30/the-worst-hacks-breaches-and-cyberattacks-of-2026/" target="_blank">TechCrunch</a></div><div><span class="src-label">台灣報導</span><a href="https://ec.ltn.com.tw/article/breakingnews/5689955" target="_blank">自由財經</a><a href="https://www.cna.com.tw/news/ait/202701010123.aspx" target="_blank">中央社</a><a href="https://www.cna.com.tw/news/ait/202701010212.aspx" target="_blank">中央社</a><a href="https://www.ctee.com.tw/news/20270101700056-430301" target="_blank">工商時報</a><a href="https://money.udn.com/money/story/5613/9974063" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5710/9975330" target="_blank">經濟日報</a><a href="https://www.ctee.com.tw/news/20270102700008-430502" target="_blank">工商時報</a></div></div>
+</article>
+<article class="article brief">
+  <h3>台灣AI供應鏈逆勢擴產：PCB載板業2027年投資逾3,500億元創史上最大、欣興景碩南電逾2,500億元、臻鼎資本支出800億元起跳；矽晶圓2027年產能滿載報價調漲、成熟製程三雄轉型先進封裝與矽光子、蘋果傳接受三星行動DRAM漲價3成</h3>
+  <p class="body">台商PCB載板2027年投資總規模逾3,500億元創新高（欣興、景碩、南電逾2,500億元，臻鼎800億元起跳），帶動迅得、志聖、牧德等設備商；矽晶圓業2027年迎好年、環球晶等產能滿載報價調漲；世界先進新加坡12吋廠首季量產矽中介層、聯電擴大矽光子出貨、力積電矽中介層年初滿載；MoneyDJ引述傳蘋果接受三星行動DRAM漲價3成、第一季續漲，記憶體飆漲使100美元以下手機瀕臨絕跡。</p>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://money.udn.com/money/story/5612/9975476" target="_blank">經濟日報</a><a href="https://www.ctee.com.tw/news/20270102700054-430501" target="_blank">工商時報</a><a href="https://money.udn.com/money/story/5607/9975334" target="_blank">經濟日報</a></div><div><span class="src-label">台灣報導</span><a href="https://money.udn.com/money/story/5612/9975487" target="_blank">經濟日報</a><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=7d038b40-450d-4996-ac14-a137b9c3ed53&utm_source=3757182657962637571867&utm_medium=RSS" target="_blank">MoneyDJ</a><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=88020238-b903-4855-aa04-d6cedf02c150&utm_source=3757182657962637571867&utm_medium=RSS" target="_blank">MoneyDJ</a></div></div>
+</article>
+
+</section>
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>能源 / 基建</h2>
+  </div>
+  <article class="article">
+  <h3>荷莫茲第二次封鎖：伊朗禁油輪在波灣與阿曼灣裝油、美軍暫停護航，分析師看油價100至130美元；2026年布蘭特漲逾40%、油運費率ETF成年度最佳交易 — 中油下周凍漲、戰後已吸收389.8億元，經濟部定調春節前不漲</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">美以1月2日凌晨重啟空襲後，伊朗宣布禁止油輪在波斯灣及阿曼灣裝油、揚言攻擊違令碼頭，美國官員與歐洲油輪船東證實美軍已暫停為通過荷莫茲海峽的船舶提供引導護航「直至另行通知」。2026年12月31日布蘭特單日漲7%收90.33美元、全年漲逾40%寫2021年以來最大年漲幅，IG Markets平台WTI期貨在周末已跳漲；CNBC引述分析師指油價可能重返100美元以上，挪威E24引述石油分析師警告若油輪、出口碼頭再遭攻擊油價恐衝120美元，彭博經濟分析師看最高130美元並預期「油價走高、通膨加溫、各央行升息」再現。CNBC回顧2026年秋季波灣到亞洲運費一度超過每日100萬美元，追蹤油運費率的ETF（BWET）成為全年最佳交易；沙烏地聯軍在南紅海已清除青年運動布設的26枚水雷；CNBC另報導波灣國家正投資管線擴建以在2027年降低對荷莫茲依賴。台灣端：中油2日宣布4日起汽柴油價格不調整、加碼吸收0.8元及2.1元（手上握有大漲1.2元空間），自中東戰爭以來汽柴油合計吸收約389.8億元；工商時報獨家指經濟部內部定調不管戰事如何發展、農曆春節前都凍漲；經濟日報指航空、貨櫃航運成本增添變數，星宇航空已調整台北－布拉格航路避開伊朗周邊。</p><p class="label">解讀</p><p class="body">「禁裝油」與「停護航」的組合比2026年秋季的油輪攻擊更嚴重——秋季是伊朗單方面攻擊、美軍護航對沖，市場以運費與保費定價風險；現在是伊朗以法令封鎖、美軍主動退出，等於波灣出口在制度上被暫停，市場要定價的是「實物短缺」而非「風險溢價」。但有兩個緩衝：波灣國家過去一年加速管線繞道（沙烏地東西管線、UAE Fujairah），以及美國商業原油庫存年底高於預期，所以油價第一波衝到100至110美元後，能否續往120至130取決於伊朗是否真的攻擊沙烏地、UAE的出口碼頭。對台灣而言，中油389.8億元的吸收額是「隱藏的財政刺激」，但也是中油資產負債表的持續失血，春節後是否一次性補漲是觀察政治與通膨的關鍵。</p><p class="label">傳導鏈</p><p class="body">伊朗禁油輪裝油＋美軍停護航 → 波灣原油與LNG出口在制度上暫停、VLCC運費重返100萬美元/日 → 布蘭特從90美元跳向100至130美元 → 亞洲進口國（台日韓）能源進口成本飆升、貿易順差縮減、亞幣承壓 → 能源CPI上行、Fed與亞洲央行升息壓力再起 → 台灣中油凍漲吸收額從389.8億元續增、中油財務惡化、春節後補漲壓力 → 航空、貨櫃、石化、塑化成本上升、毛利壓縮 → 波灣管線繞道與亞洲LNG接收站、儲槽投資加速（基建投資機會）</p><p class="label">結構性</p><p class="body">結構性：2026年一年內荷莫茲兩度被封鎖，「荷莫茲不可靠」已成為所有波灣出口國與亞洲進口國的長期規劃假設，管線繞道、戰略儲備擴建、LNG長約結構調整是多年期資本支出，不會因停火而停止。</p><p class="label">矛盾訊號</p><p class="body">經濟日報分析師稱「油價並未突破去年高點、整體仍處震盪格局」vs 彭博看130美元、E24看120——本地券商以2026年秋季高點為錨，國際端以「制度性封鎖」重新定價，差異在於是否相信伊朗會真的攻擊波灣出口碼頭；另一個矛盾是美國商業原油庫存高於預期（供給充足）與實物運輸中斷（無法到達）並存，庫存在美國、短缺在亞洲。</p><p class="label">分叉情境</p><p class="body">如果伊朗一周內攻擊沙烏地或UAE出口碼頭且荷莫茲斷航超過10天，則布蘭特測試120至130美元、台灣1月CPI年增率上看3%以上、中油單月吸收額超過100億元、央行3月升息從半碼變1碼；如果伊朗禁令因國際壓力與內部權力真空（穆吉塔巴生死未卜）在兩周內鬆動、美軍恢復護航，則油價在95至105美元震盪後回落至85至95美元，中油春節後小幅補漲0.5至1元，通膨衝擊限於第一季。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：周一油價開盤跳空幅度、荷莫茲每日通過船舶數、VLCC運費是否重返50萬美元/日以上；中油每周吸收金額與經濟部春節後油價政策表態；台灣1月CPI預估。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：波灣管線繞道產能（沙烏地東西管線、UAE Fujairah）實際分流比例；亞洲LNG現貨價與長約議價；台灣中油2026年財報虧損規模與政府補貼方式（增資或油價補漲）。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：全球能源貿易路線去荷莫茲化，亞洲進口國能源安全溢價永久化（戰略儲備從90天擴至120天以上），LNG接收站、儲槽、管線成為基建投資主軸；台灣能源政策在核能、光電、儲能之間的取捨因能源安全壓力加速。</div></div><p class="label">持續追蹤</p><p class="watch"><span>荷莫茲每日通過船舶數與VLCC運費</span><span>伊朗是否攻擊沙烏地、UAE出口碼頭</span><span>布蘭特100、120美元關卡</span><span>中油每周吸收金額與春節後油價政策</span><span>台灣1月CPI與央行3月理監事會升息幅度</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">開發資本會問：荷莫茲一年兩度封鎖，亞洲LNG接收站與儲槽投資的IRR假設怎麼調整？能源安全溢價怎麼量化進基建案？國泰CIM會問：油價從90跳到120美元對台灣CPI、央行升息與台股的傳導路徑？能源股與航運股怎麼配置？中信投資專案會問：中油凍漲吸收389.8億元是誰在買單？這種隱性補貼對國營事業估值與政府財政的影響？元大法金會問：航空、貨櫃、石化客戶的油價避險需求與授信風險怎麼調整？</p><p class="label">口說版</p><p class="verbal">「這次比2026年秋季嚴重的地方在於組合：伊朗以法令禁止油輪裝油、美軍同時主動退出護航，等於波灣出口在制度上暫停，市場要定價的是實物短缺而非風險溢價。布蘭特12月31日收90.33美元，我預期第一波衝到100至110美元，能否到彭博說的130取決於伊朗是否攻擊沙烏地、UAE的出口碼頭。對台灣來說，中油戰後已吸收389.8億元、經濟部定調春節前凍漲，這是隱藏的財政刺激也是中油持續失血。從開發資本基建投資的角度，荷莫茲一年兩度封鎖讓亞洲LNG接收站與儲槽的能源安全溢價永久化，這類基建案的IRR門檻可以下修、因為政府與壽險的資金會主動進來。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cnbc.com/2027/01/02/oil-prices-could-top-100-analysts-say-amid-new-us-strikes-on-iran.html" target="_blank">CNBC</a><a href="https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html" target="_blank">CNBC</a><a href="https://www.cnbc.com/2026/12/31/bwet-oil-tanker-etf-hormuz-freight-rates-2026.html" target="_blank">CNBC</a><a href="https://www.cnbc.com/2026/12/20/middle-east-oil-pipelines-will-reduce-dependence-on-hormuz-in-2027.html" target="_blank">CNBC</a><a href="https://www.ft.com/content/8926a9f4-670c-436a-afd2-c8eab8d94893?syn-25a6b1a6=1" target="_blank">Financial Times</a></div><div><span class="src-label">台灣報導</span><a href="https://money.udn.com/money/story/5599/9976418" target="_blank">經濟日報</a><a href="https://www.ctee.com.tw/news/20270102700625-430503" target="_blank">工商時報</a><a href="https://www.ctee.com.tw/news/20270102700578-430701" target="_blank">工商時報</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690368" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690324" target="_blank">自由財經</a><a href="https://money.udn.com/money/story/5612/9976248" target="_blank">經濟日報</a></div></div>
+</article>
+<article class="article">
+  <h3>能源危機第二年的終端需求重塑：英國電價上限1月跳升26%、2,000萬戶領100英鎊補貼、春季僅降1%；法國2026年電動車占比達35%、油價飆升成主因；斐濟把墓園變光電場 — 高能源價格正在永久改變消費與投資行為</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">BBC報導英國能源價格上限1月1日起跳升26%，數百萬家庭瓦斯與電費上漲，英格蘭最多2,000萬戶將獲100英鎊補貼，能源顧問Cornwall Insight預測春季帳單僅降1%、成本維持高檔；BBC另篇深入報導英國能源安全與停電疑慮、系統成本攀升的爭議。中央社駐巴黎報導法國2026年汽車市場電動車占比達35%，車市在連續3年停滯後顯著回溫，原因包括車款選擇增加與中東戰爭導致汽油價格飆升，特斯拉與中國品牌搶市。FT與經濟日報報導斐濟因去年美伊戰爭引發的能源危機，計畫在城市墓園架設光電板供工業用電，部長稱墓園是有前景的發電場址。CNBC 2027年能源投資展望點出太陽能、風電、核能、儲能四大主題，多數個股仍低於分析師中位目標價；高盛、JPMorgan、德銀看好2027年太陽能反彈；TechCrunch指地熱2027年開始重塑電網、核能新創把SMR做大、AI加速核融合新創；德州審計指資料中心可能使州電網需求增兩倍、用地近一個奧斯汀市。</p><p class="label">解讀</p><p class="body">2026年的能源衝擊已經從「價格事件」變成「行為改變」：法國電動車占比35%不是補貼驅動而是油價驅動，斐濟在墓園蓋光電是能源安全壓倒土地禁忌，英國電價上限+26%後政府直接發現金——這些都是需求端對高能源價格的結構性適應，1月2日的伊朗戰爭重啟會把這些適應再推一把。對投資人的含義是：再生能源與儲能在2026年因高利率與政策逆風表現落後（CNBC四大主題多低於目標價），但2027年的驅動力從「政策補貼」換成「能源安全＋高油價」，這是更可持續的需求來源；同時英國案例顯示，能源轉型的系統成本（備用容量、電網）正成為政治問題，投資基建要同時看「誰付錢」。</p><p class="label">傳導鏈</p><p class="body">中東戰爭→油氣價格高檔（布蘭特+40%）→ 歐洲家庭能源帳單跳升（英國+26%）→ 政府現金補貼（100英鎊×2,000萬戶）、財政壓力 → 消費者轉向電動車（法國35%）、企業與政府尋找任何可用土地蓋光電（斐濟墓園）→ 電力需求增加（電動車＋資料中心）撞上電網與備用容量不足（英國停電疑慮、德州需求增兩倍）→ 儲能、電網、地熱、SMR的投資需求從政策驅動轉為能源安全驅動 → 2027年再生能源股在高利率下的反彈取決於油價維持高檔的時間</p><p class="label">結構性</p><p class="body">結構性：法國電動車占比35%、斐濟墓園光電、英國直接補貼，都是一年以上的行為與政策慣性，即使油價回落也不會逆轉；週期性的部分是再生能源股的評價，受利率影響大於受需求影響。</p><p class="label">矛盾訊號</p><p class="body">高油價理應利多再生能源，但2026年太陽能、風電、儲能股多數跑輸、低於目標價——因為Fed升息把這些長存續期間資產的折現率拉高，抵銷了需求利多；2027年的關鍵是油價利多與利率利空哪個更大。</p><p class="label">分叉情境</p><p class="body">如果伊朗戰爭讓布蘭特維持100美元以上超過一季、且Fed升息在第二季觸頂，則2027年再生能源與儲能股迎來「需求＋折現率」雙重改善、高盛等看好的太陽能反彈成真、歐洲電動車占比續升至40%以上；如果油價第一季回落至85美元以下且Fed續升，則再生能源股續受利率壓抑，能源轉型投資回到依賴政策補貼的慢軌道。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：英國1月能源帳單實際漲幅與政治反應；歐洲1月電動車銷量是否因油價再升而續增；CES 2027儲能與電網新技術。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：英國春季價格上限調整幅度（預測-1%）與能源安全政策辯論；美國太陽能在民主黨國會下的政策環境是否改善；台灣表後儲能補助與綠電POC試行的初步成效。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：能源安全取代氣候目標成為各國能源投資的主要驅動，電網、儲能、地熱、SMR等「可調度」資產優先於間歇性再生能源；電動車滲透率在歐洲因油價而非補貼突破50%；能源系統成本分攤成為長期政治議題。</div></div><p class="label">持續追蹤</p><p class="watch"><span>英國春季能源價格上限調整幅度與停電風險評估</span><span>歐洲月度電動車銷售占比</span><span>美國太陽能與儲能股相對標普500表現</span><span>德州與其他州資料中心電網需求預測與輸電投資</span><span>高盛、JPMorgan太陽能反彈論點的驗證</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">開發資本會問：能源危機第二年，基建投資應該押再生能源、儲能還是電網？英國案例中「系統成本誰付」的問題怎麼影響專案的收益模型？中信投資專案會問：法國電動車占比35%是結構還是周期？對台灣車用電子與充電樁投資案的啟示？國泰CIM會問：高油價利多再生能源卻因利率而跑輸，2027年怎麼判斷這兩個力量哪個更大？</p><p class="label">口說版</p><p class="verbal">「2026年的能源衝擊已經從價格事件變成行為改變：法國電動車占比35%是油價驅動而非補貼驅動，斐濟在墓園蓋光電是能源安全壓倒土地禁忌，英國電價上限漲26%後政府直接發100英鎊給2,000萬戶。1月2日伊朗戰爭重啟會把這些適應再推一把。但2026年再生能源股跑輸，因為Fed升息拉高折現率抵銷了需求利多，2027年的關鍵是油價維持100美元以上的時間能否撐到Fed升息觸頂。從開發資本的角度，我會優先看可調度的電網、儲能、地熱而非間歇性光電風電，因為英國案例顯示系統成本已經是政治問題，可調度資產的收益確定性更高。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss" target="_blank">BBC</a><a href="https://www.bbc.co.uk/news/articles/cwz0kze7zxjmo?at_medium=RSS&at_campaign=rss" target="_blank">BBC</a><a href="https://www.ft.com/content/aa8f8209-6896-411e-b60c-175417ec71b2?syn-25a6b1a6=1" target="_blank">Financial Times</a><a href="https://www.cnbc.com/2026/12/31/energy-investing-outlook-for-2027-four-themes-to-watch.html" target="_blank">CNBC</a><a href="https://techcrunch.com/2026/12/30/geothermal-promises-to-start-reshaping-the-grid-in-2027/" target="_blank">TechCrunch</a></div><div><span class="src-label">台灣報導</span><a href="https://www.cna.com.tw/news/afe/202701020173.aspx" target="_blank">中央社</a><a href="https://money.udn.com/money/story/5599/9976447" target="_blank">經濟日報</a></div></div>
+</article>
+<article class="article">
+  <h3>台灣能源政策（持續追蹤）— 水庫光電遷移：經部初步盤點9座滯洪池、烏山頭與阿公店兩案若1月提前解約業者損失6.6億元；表後儲能4年50億元補助首年僅21案、用掉三分之一，調頻備轉結清價逾一年為零，綠電POC正式試行2年</h3>
+  <p class="kind">持續追蹤中</p>
+  <p class="label">發生什麼事</p><p class="body">賴總統元旦指示研議將水庫光電移至滯洪池或適合場域後，自由財經獨家報導經濟部針對烏山頭、阿公店水庫光電遷移的初步盤點出爐，已盤點9座滯洪池為候選場址，若兩案於今年1月提前終止租約，業者損失合計高達6.6億元；經濟部表示光電長期成為炒作與假訊息標靶、即便公開歷年檢測數據仍有不實抹黑流傳。儲能方面，表前儲能市場競爭激烈、台電電力交易平台調頻備轉服務結清價長達一年以上維持零元，已投資業者報酬不如預期、觀望者卻步；經濟部能源署祭出4年50億元表後儲能補助並規定須採國產電池芯，但首年僅21案通過申請、僅用掉約三分之一，業界估今年起放量；為避免儲能市場進入寒冬，經濟部與台電推出綠電POC正式上路試行2年。</p><p class="label">關鍵數據</p><p class="body">9座滯洪池候選；兩案解約損失6.6億元；表後儲能補助50億元首年用三分之一、21案；調頻備轉結清價零元逾一年；綠電POC試行2年</p><p class="label">解讀</p><p class="body">水庫光電遷移是政治決定壓倒經濟合約的案例——6.6億元的業者損失是誰買單（政府補償、業者自行吸收、或轉嫁到新場址電價）會決定未來所有民間再生能源投資對「政策風險」的定價；調頻備轉結清價一年為零則說明台灣儲能市場的問題不是沒需求，而是市場設計讓先進者被後進者殺價到零，表後儲能補助首年只用三分之一正是因為投資人已經被表前市場的經驗嚇到。這兩件事合起來，台灣再生能源與儲能投資的最大風險已經從「技術與成本」變成「政策與市場設計的可預測性」，這會直接反映在開發商要求的報酬率上。</p><p class="label">傳導鏈</p><p class="body">總統指示水庫光電遷移 → 兩案提前解約、業者損失6.6億元、補償機制未定 → 民間再生能源開發商對政策風險重新定價、要求更高IRR或政府擔保 → 光電與儲能新案投資放緩 → 台灣再生能源進度延宕、RE100企業綠電取得成本上升 → 調頻備轉結清價為零、表前儲能投資報酬惡化 → 表後儲能補助首年僅用三分之一 → 經濟部推綠電POC試圖重建市場信心 → 2027年儲能能否放量取決於市場機制重設而非補貼金額</p><p class="label">分叉情境</p><p class="body">如果政府對解約業者提供合理補償且明確新場址電價，則政策風險被控制在單一事件、2027年光電新增裝置維持2GW以上；如果業者自行吸收6.6億元損失且無補償先例，則民間再生能源投資報酬率要求上調2至3個百分點、新案簽約量年減30%以上，台灣2030年再生能源目標進一步延宕。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：烏山頭、阿公店兩案是否在1月正式解約、補償方式（政府補償或業者吸收）；9座滯洪池候選場址的容量與併網可行性公布。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：綠電POC試行首批交易量與價格；表後儲能補助第二年申請案數是否如業界預期放量；調頻備轉結清價是否因市場規則修改而回升。</div></div>
+  <div class="interview"><p class="label">口說版</p><p class="verbal">「水庫光電遷移這件事我關注的不是光電板搬去哪，而是6.6億元的業者損失誰買單——這會決定未來所有民間再生能源投資對政策風險的定價。搭配調頻備轉結清價一年為零、表後儲能補助首年只用三分之一，台灣再生能源與儲能投資的最大風險已經從技術與成本變成政策與市場設計的可預測性。從開發資本基建投資的角度，我會要求台灣再生能源案的IRR比國際同類案高2到3個百分點來補償政策風險，或者要求政府擔保機制。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://ec.ltn.com.tw/article/breakingnews/5690125" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/breakingnews/5689146" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/breakingnews/5689144" target="_blank">自由財經</a><a href="https://www.cna.com.tw/news/afe/202701010192.aspx" target="_blank">中央社</a></div><div><span class="src-label">台灣報導</span><a href="https://ec.ltn.com.tw/article/breakingnews/5690125" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/breakingnews/5689146" target="_blank">自由財經</a><a href="https://www.cna.com.tw/news/afe/202701010192.aspx" target="_blank">中央社</a></div></div>
+</article>
+<article class="article brief">
+  <h3>關鍵礦物三則：FT指川普120億美元「Project Vault」關鍵礦物計畫難敲定進口協議、對金屬市場影響有限；印尼面臨鎳減產配額「困難抉擇」、恐衝擊砸數十億美元建冶煉廠的投資人；鐵礦砂跌至每噸82.31美元逾四年低點，中鋼、中鴻、燁輝第一季承壓</h3>
+  <p class="body">FT報導川普120億美元關鍵礦物計畫Project Vault儘管有戰略供應疑慮但難以落地進口協議、對金屬市場影響有限；全球最大鎳生產國印尼考慮削減配額以撐價，但恐傷及已投資數十億美元冶煉設施的投資人；新加坡鐵礦砂期貨2026年底跌至每噸82.31美元、逾四年低點，中國鋼鐵需求疲弱加全球礦源供應增加，亞洲鋼價承壓。</p>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.ft.com/content/bffc22de-4530-4c97-9213-6dac391d81a5?syn-25a6b1a6=1" target="_blank">Financial Times</a><a href="https://www.ft.com/content/74505bc9-c973-489b-803c-5b6fa9fcb57a?syn-25a6b1a6=1" target="_blank">Financial Times</a></div><div><span class="src-label">台灣報導</span><a href="https://money.udn.com/money/story/5607/9975326" target="_blank">經濟日報</a></div></div>
+</article>
+
+</section>
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>台灣 / 亞太</h2>
+  </div>
+  <article class="article">
+  <h3>台股開年：2026年漲9,871.67點、34.08%奪全球冠軍但外資賣超3.51兆元史上最大、從高點追進的散戶平均蒸發249萬元 — 美伊戰火撞上1月14日台積電法說三情境（44K或35K），2,489.7億元股利是多方資金，鼎元延後現增、光聖取消GDR顯示募資窗口收窄</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">台股2026年封關收38,835.27點、全年大漲9,871.67點或34.08%，財信傳媒董事長謝金河稱奪全球冠軍、對比中港股市寫2022年以來最差年；但外資全年賣超3.51兆元史上最大，台指期12月31日夜盤跌509點未站回39,000。工商時報引述財經作家施昇輝指平均每位股民帳面賺223萬元，但若從近50,000點高點追進、帳面平均蒸發249萬元，自由財經報導「台股百萬散戶不見了」、散戶資金已被套牢。法人推演1月14日台積電法說三情境：優於預期挑戰半年線甚至44K前高、最差下探35K；台積電、聯發科、可成等28家上市櫃將於2月1日金馬年封關前發放共2,489.7億元現金股利，股息再投入有助多方動能；經濟日報篩選中磊、智易、啟碁等16檔外資投信雙資買超的業績成長股為元月焦點，工商時報點名漢翔、長榮航、盟立等13檔三「揚」開泰股。公股銀示警三大逆風（Fed續升息、AI監管趨嚴、市場檢驗AI資本支出效益），但多數券商估上市櫃2027年獲利成長20%以上。募資面：鼎元已申請延後現金增資，聚鼎稱私募若找不到對象不排除取消，川湖延後CB募資期限、光聖取消現增參與發行GDR，2026年上下半年募資盛況「二樣情」。法人另指台股跌3成已現2大落底訊號、2027年拚「慢牛」；大華銀投信看「基本面有撐、評價面承壓」。</p><p class="label">解讀</p><p class="body">台股2027年的核心矛盾是「獲利成長20%以上」與「外資賣超3.51兆元」並存——基本面沒壞、資金面已走，原因是美元強勢（指數+近10%）、Fed升息、黃仁勳風波與出口管制法案的地緣折價，這些都不是台灣企業能控制的變數。1月2日的伊朗戰爭讓周一開盤的第一個考驗不是法說會而是油價與美元，法說會的三情境（44K/35K）區間寬達9,000點，說明法人自己也承認目前是資金面主導、基本面只能事後驗證。募資面最值得注意：光聖取消GDR、鼎元延後現增、川湖延後CB，這是2026年上半年搶著籌資的公司在下半年集體收手，代表一級市場已經先於二級市場進入冬天，2027年上半年IPO與SPO的定價與承銷難度會明顯上升。</p><p class="label">傳導鏈</p><p class="body">美元強勢＋Fed升息＋出口管制法案＋黃仁勳風波 → 外資2026年賣超3.51兆元史上最大、台指期夜盤跌509點 → 台股從近50,000跌至38,835、追高散戶平均蒸發249萬元、百萬散戶退場 → 成交量萎縮、募資窗口收窄（光聖取消GDR、鼎元延後現增、川湖延後CB）→ 1月2日伊朗戰爭使周一開盤油價與美元先於法說會考驗台股 → 1月14日台積電法說2027資本支出指引決定44K或35K → 2月1日前2,489.7億元股利發放與股息再投入是唯一確定的多方資金 → 若外資第一季回補則慢牛成形，否則2027年上半年IPO/SPO定價承壓</p><p class="label">結構性</p><p class="body">週期性為主：外資賣超與評價壓縮是美元周期與AI周期的反映，台股企業獲利成長20%以上說明產業周期仍在擴張；結構性的部分是外資持股比重下降後，台股定價權向國內法人（投信ETF規模11兆元）與壽險轉移。</p><p class="label">矛盾訊號</p><p class="body">券商估2027年上市櫃獲利成長20%以上、12家法人看50,000點 vs 外資賣超3.51兆元、募資案集體延後取消——研究部看多、公司自己（最了解自家前景的發行人）卻選擇延後籌資，發行人的行為比法人報告更誠實。</p><p class="label">分叉情境</p><p class="body">如果1月14日台積電指引資本支出年增15%以上且伊朗戰事兩周內降溫、外資1月轉為淨買超，則台股在2,489.7億元股利再投入推動下挑戰42,000至44,000、募資窗口第二季重開；如果法說資本支出持平且油價站穩100美元、Fed 1月底升2碼，則台股測試35,000至36,000、外資續賣、2027上半年IPO與SPO案件數年減30%以上。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：周一台股開盤對美伊戰火的反應幅度（台指期夜盤已跌509點）；1月14日台積電法說前外資每日買賣超；16檔雙資買超股與13檔三揚股是否成為抗跌指標；1月普發現金1萬元（458萬人26日入帳）對消費類股的短期提振。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：外資第一季是否從賣超轉買超（取決於美元指數是否從104至106.5回落）；2月1日前2,489.7億元股利的再投入比例；延後的募資案（鼎元、川湖、光聖、聚鼎）是否在第二季重啟，是IPO/SPO窗口是否重開的指標。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：台股定價權從外資向國內ETF與壽險轉移、波動結構改變（ETF被動買盤讓大型股更穩、中小型股更波動）；台灣企業海外籌資（GDR、ADR）因地緣風險折價永久上升，轉向國內市場籌資；台股市值全球第四大但匯市深度不足的結構問題持續。</div></div><p class="label">持續追蹤</p><p class="watch"><span>1月14日台積電法說2027年資本支出指引</span><span>外資每日買賣超與美元指數104至106.5區間</span><span>延後募資案（鼎元、川湖、光聖、聚鼎）的重啟時程</span><span>2月1日前2,489.7億元股利發放與再投入</span><span>台指期夜盤與台積電ADR溢價率</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">富邦證券投行組會問：光聖取消GDR、鼎元延後現增、川湖延後CB，2027年上半年IPO/SPO窗口怎麼判斷？如果你是承銷商，會建議客戶現在籌資還是等？定價折讓要多少？國泰CIM會問：獲利成長20%但外資賣超3.51兆元，你怎麼解讀？配置上是跟外資還是跟基本面？元大投行法金會問：企業因募資受阻轉向銀行融資，法金業務的機會與風險？中信投資專案會問：台股評價壓縮後，私募投資上市公司（PIPE）的機會在哪？</p><p class="label">口說版</p><p class="verbal">「台股2027年的核心矛盾是獲利成長20%以上與外資賣超3.51兆元史上最大同時存在——基本面沒壞、資金面已走，原因是美元強、Fed升息與地緣折價，都不是台灣企業能控制的。我最關注的訊號不是法人報告而是發行人行為：光聖取消GDR、鼎元延後現增、川湖延後CB，最了解自家前景的公司選擇延後籌資，這比任何看50,000點的報告都誠實。從富邦投行的角度，2027年上半年IPO與SPO窗口要等兩個條件：1月14日台積電資本支出指引年增15%以上、以及外資第一季轉為淨買超，在此之前我會建議客戶先以CB或銀行融資過渡、把股權籌資留到第二季。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://ec.ltn.com.tw/article/breakingnews/5690166" target="_blank">自由財經</a><a href="https://money.udn.com/money/story/5607/9975454" target="_blank">經濟日報</a><a href="https://www.ctee.com.tw/news/20270102700103-430201" target="_blank">工商時報</a><a href="https://www.ctee.com.tw/news/20270102700506-430201" target="_blank">工商時報</a><a href="https://www.cna.com.tw/news/afe/202701020054.aspx" target="_blank">中央社</a></div><div><span class="src-label">台灣報導</span><a href="https://money.udn.com/money/story/5607/9975453" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5607/9975498" target="_blank">經濟日報</a><a href="https://www.ctee.com.tw/news/20270102700031-430201" target="_blank">工商時報</a><a href="https://www.ctee.com.tw/news/20270102700093-430201" target="_blank">工商時報</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690113" target="_blank">自由財經</a><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=dd8a971e-0697-4583-9cd2-288cab349615&utm_source=3757182657962637571867&utm_medium=RSS" target="_blank">MoneyDJ</a></div></div>
+</article>
+<article class="article">
+  <h3>新台幣33元保衛戰（持續追蹤）— 公股銀估上半年31.8至33.5元、臺企銀Q1美元指數104至106.5；專家：外資動向對匯率影響恐超越Fed、3月有望升半碼；經濟學家點出「股市市值變大、匯市沒變寬」的穩匯課題</h3>
+  <p class="kind">持續追蹤中</p>
+  <p class="label">發生什麼事</p><p class="body">新台幣2026年以33.088元封關、23年最弱，全年貶1.65元或4.99%、最弱亞幣；公股銀預期美元第一季維持強勢、第二季隨Fed升息觸頂而消退，評估上半年新台幣區間31.8至33.5元，臺企銀估第一季美元指數104至106.5、美元兌新台幣32.8至33.3。中央社與工商時報引述專家指台灣金融國際化進入新階段，外資對匯市影響加深，AI前景牽動台股與外資流向，對新台幣影響可能更甚於Fed；富邦金羅瑋、國泰世華林啟超均認為首季在33元附近震盪、後續看外資與Fed，並預期央行3月升半碼。經濟學家指出「台股市值變大、匯市沒變寬」——股市規模迅速擴張（市值一度全球第四）但匯市深度未同步，央行穩匯面臨嚴峻考驗，亮眼成長與龐大順差能否轉化為長期財富值得深思。經濟日報指2027年亞洲匯市洗牌：日圓隨日銀升息貶值空間收斂、人民幣升值行情接近尾聲、新台幣33元成多空攻防焦點；央行統計新台幣最高發行額達3.9兆元、年增約3%，春節備貨與紅包需求將推升通貨需求。</p><p class="label">關鍵數據</p><p class="body">33.088元封關（23年最弱）、全年貶4.99%；公股銀上半年區間31.8至33.5元；臺企銀Q1美元指數104至106.5；央行3月升半碼預期；通貨發行額3.9兆元</p><p class="label">解讀</p><p class="body">「外資影響力超越Fed」這個判斷的含義是：新台幣已從「利差貨幣」變成「AI股票貨幣」，匯率跟著外資買賣台股走，而外資買賣台股跟著輝達、台積電與美國AI監管走——所以1月14日台積電法說對新台幣的影響可能比1月底FOMC更大。「市值變大、匯市沒變寬」則點出結構問題：台股市值全球第四但外匯市場日均量、避險工具深度遠不及，外資進出時匯率波動被放大，央行穩匯成本上升。1月2日伊朗戰爭帶來的美元避險需求會讓33.5元的上半年區間上緣在第一季就受到測試。</p><p class="label">傳導鏈</p><p class="body">1月2日伊朗戰爭→美元避險走強（指數向106.5）＋油價推升進口成本 → 外資續賣台股、匯出 → 新台幣測試33.3至33.5 → 央行干預與升息壓力（3月半碼） → 壽險海外部位匯兌損益波動、淨值再受壓 → 出口商拋匯與進口商（中油、台電）購匯拉鋸 → 1月14日台積電法說若正面則外資回補、新台幣回到32.8至33.0；若負面則破33.5 → 上半年區間31.8（樂觀）至33.5（悲觀）的實現取決於AI而非Fed</p><p class="label">分叉情境</p><p class="body">如果伊朗戰事拖過第一季且Fed 1月升2碼、台積電法說保守，則新台幣破33.5、測試34元、央行3月升1碼、壽險淨值再減損；如果戰事兩周內降溫、台積電法說正面、外資1月轉買超，則新台幣回到32.5至33.0、上半年區間下緣31.8有機會在第二季看到。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：周一新台幣對美伊戰火的反應幅度與央行是否進場；1月14日法說後外資匯出入；美元指數104至106.5區間上緣是否突破。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：央行3月理監事會升息幅度（半碼或1碼）與對匯市的表態；第二季Fed升息觸頂是否如公股銀預期讓美元回落、新台幣向31.8至32.5回升。</div></div>
+  <div class="interview"><p class="label">口說版</p><p class="verbal">「新台幣33元保衛戰最關鍵的判斷是專家說的「外資影響力超越Fed」——新台幣已經從利差貨幣變成AI股票貨幣，匯率跟著外資買賣台股走，所以1月14日台積電法說對新台幣的影響可能比1月底FOMC更大。經濟學家說的「市值變大、匯市沒變寬」是結構問題，台股市值全球第四但匯市深度跟不上，外資進出時波動被放大。從國泰CIM外匯的角度，公股銀估上半年31.8到33.5元，我認為33.5的上緣第一季就會被伊朗戰爭帶來的美元避險需求測試，下緣31.8要等第二季Fed觸頂加上外資回補才可能看到。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.ctee.com.tw/news/20270102700083-430302" target="_blank">工商時報</a><a href="https://www.cna.com.tw/news/afe/202701020040.aspx" target="_blank">中央社</a><a href="https://money.udn.com/money/story/5613/9974016" target="_blank">經濟日報</a><a href="https://www.cna.com.tw/news/afe/202701020023.aspx" target="_blank">中央社</a></div><div><span class="src-label">台灣報導</span><a href="https://www.ctee.com.tw/news/20270102700307-430302" target="_blank">工商時報</a><a href="https://money.udn.com/money/story/5616/9975510" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5613/9975475" target="_blank">經濟日報</a><a href="https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=b5ba83f4-96e0-4fe7-8cfa-81267aa89535&utm_source=3757182657962637571867&utm_medium=RSS" target="_blank">MoneyDJ</a></div></div>
+</article>
+<article class="article">
+  <h3>台灣金融業2027年三個資本訊號：壽險11月淨值單月蒸發4,195億元寫四年最大、券商17家增資744億元是前一年14倍、ETF規模破11兆元投信成金控前十大股東 — 元旦台新併新光、永豐併京城生效，一銀攜穆迪導入生成式AI徵信、公股銀AI面試MA</h3>
+  <p class="kind">深度解析</p>
+  <p class="label">發生什麼事</p><p class="body">金管會12月31日公布，2026年11月底壽險業淨值驟降至4兆356億元、單月蒸發4,195億元、寫逾四年最大減額，11月稅前再虧117億元，產壽險全年獲利恐止步4,000億元關前。證期局副局長黃仲豪表示截至2026年10月底17家券商辦理現金增資或盈餘轉增資達744億元，較2025年全年52.6億元增加約692億元、約14倍、史上同期新高，用於支應交易熱絡與資安防護升級。經濟日報指台灣ETF規模正式突破11兆元，投信頻頻現身大型金控前十大股東名單、成為左右籌碼與治理的關鍵力量，「投信新十誡」若未修法、類獨董恐成無牙老虎。整併面：台新銀併新光銀、永豐銀併京城銀元旦生效，新光銀與京城銀走入歷史，4家銀行ATM最長停機近79小時、2日分兩波恢復、永豐數位服務提前上線。數位與AI：第一銀行創公股首例與穆迪簽約導入生成式AI智慧型徵信報告、並自研AI徵信模組；一銀2024年起對MA等職缺採非同步AI面試、土銀2026年新進甄試首用AI輔助職能評測、華銀研究AI面試官估第一季有成果。其他：臺銀跨行黃金存摺代幣化全流程上鏈獲菁業獎、今年可望試辦；多家VASP業者看2027年穩定幣跨境結算與RWA代幣化，《虛擬資產服務法》許可制將上路。</p><p class="label">解讀</p><p class="body">三個數字放在一起看就是台灣金融業資本結構的重排：壽險因利率上升而淨值縮水（被動去資本），券商因交易與資安而大舉增資（主動加資本），投信因ETF 11兆元而成為金控大股東（資本的控制權轉移）。這意味著2027年金融業的權力中心從「壽險資金」向「ETF資金」移動——壽險淨值承壓限制其海外與股票投資，而ETF被動買盤成為台股與金控股最穩定的資金來源，投信對金控治理的話語權是前所未見的新變數。整併生效與AI徵信、AI面試則是同一個趨勢的兩面：規模不夠的銀行被併，留下來的銀行用AI壓縮成本，金融業的就業結構（包括MA招募本身）正在被AI改寫——公股銀用AI面MA，是面試者最該準備的「時事題」。</p><p class="label">傳導鏈</p><p class="body">美債5.21%＋新台幣弱勢 → 壽險海外債券未實現損失、11月淨值蒸發4,195億元 → 壽險被迫轉向國內公建與不動產、減少股票與海外曝險 → 台股資金來源從壽險轉向ETF（11兆元）→ 投信成金控前十大股東、治理話語權上升 → 券商因交易量與資安增資744億元、資本強化 → 銀行整併（台新新光、永豐京城）追求規模 → AI徵信（一銀穆迪）、AI面試（一銀、土銀、華銀）壓縮營運與人力成本 → 2027年金融業ROE由「資本配置效率」而非「規模」決定</p><p class="label">結構性</p><p class="body">結構性：IFRS 17與新清償制度下壽險資本邏輯永久改變、ETF規模突破11兆元後投信的治理角色不可逆、銀行整併與AI化是多年期趨勢；週期性的只有淨值減損的幅度（隨利率波動）。</p><p class="label">矛盾訊號</p><p class="body">壽險淨值四年最大減損、11月虧117億元 vs 台壽920億元投公建創紀錄、保險業數位化擴大——「沒錢」與「大投資」並存，說明淨值是評價問題、現金流仍充裕；另一矛盾是券商增資14倍「因為獲利亮眼」，但同時台股募資案集體延後——券商自己增資容易、幫客戶籌資卻難。</p><p class="label">分叉情境</p><p class="body">如果美債殖利率上半年維持5%以上且新台幣破33.5，則壽險12月淨值再減損、金管會啟動資本補強、壽險減持海外債並加碼國內公建、ETF對台股定價權進一步提升；如果第二季Fed觸頂、美債回落至4.5%、新台幣回升，則壽險淨值回補2,000億元以上、資金重回海外，投信治理議題成為焦點但資本壓力解除。</p><p class="label">展望</p><div class="outlook-row"><span>短期 · 1M</span><div>短期（1個月內）：1月底公布的12月壽險淨值與全年獲利；台新新光、永豐京城整併後首月客戶流失與系統穩定度；一銀穆迪AI徵信的導入時程。</div></div><div class="outlook-row"><span>中期 · 3–6M</span><div>中期（3至6個月）：金管會對「投信新十誡」是否推動修法、投信在金控股東會（5至6月）的投票行為；券商增資資金的實際用途（資安占比）；華銀AI面試第一季成果與公股銀MA招募流程AI化程度。</div></div><div class="outlook-row"><span>長期 · 1Y+</span><div>長期（1年以上）：壽險從台股最大機構投資人退位、ETF與投信接棒，台股波動結構與公司治理模式改變；銀行業在整併後剩10家左右大型金控，AI徵信與AI面試成為標配，金融業人力需求從「作業」轉向「判斷與關係」；RWA代幣化與穩定幣結算在《虛擬資產服務法》下成為銀行新業務線。</div></div><p class="label">持續追蹤</p><p class="watch"><span>1月底金管會公布12月壽險淨值與全年獲利</span><span>投信新十誡修法進度與投信在金控股東會的投票</span><span>券商增資資金用途與資安支出占比</span><span>整併銀行首月客戶與存款變動</span><span>公股銀AI面試導入範圍與《虛擬資產服務法》許可制時程</span></p>
+  <div class="interview"><p class="label">面試角度</p><p class="body">國泰CIM會問：壽險淨值單月蒸發4,195億元對國泰人壽的資產配置有什麼含義？你會怎麼在IFRS 17下管理利率風險？中信MA投資專案會問：ETF規模11兆元讓投信成為金控大股東，對金控的資本配置與併購決策有什麼影響？元大投行法金會問：銀行整併後法金業務的客戶重疊怎麼處理？AI徵信對法金授信流程與人力的影響？富邦投行會問：券商增資744億元是資本過剩還是必要？對承銷業務的資本運用有什麼規劃？所有職位都可能問：公股銀用AI面試MA，你怎麼看AI對金融業人才需求的影響？</p><p class="label">口說版</p><p class="verbal">「台灣金融業2027年有三個資本訊號：壽險11月淨值單月蒸發4,195億元是被動去資本，券商17家增資744億元、14倍是主動加資本，ETF規模破11兆元讓投信成為金控前十大股東是資本控制權的轉移。合起來看，台股的資金權力中心正從壽險轉向ETF，這是前所未有的治理變數。整併生效與一銀攜穆迪導入AI徵信、公股銀用AI面MA，是同一趨勢的兩面：規模不夠的被併、留下來的用AI壓成本。從國泰CIM的角度，壽險淨值減損是IFRS 17下的評價問題而非現金流問題，但它會實質限制壽險的股票與海外配置，2027年台股最穩定的買盤會是ETF而不是壽險。」</p></div>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://money.udn.com/money/story/5613/9974049" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5613/9974063" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5607/9975408" target="_blank">經濟日報</a><a href="https://www.ctee.com.tw/news/20270101700895-430304" target="_blank">工商時報</a><a href="https://www.ctee.com.tw/news/20270102700090-430304" target="_blank">工商時報</a></div><div><span class="src-label">台灣報導</span><a href="https://www.ctee.com.tw/news/20270101700518-430304" target="_blank">工商時報</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690337" target="_blank">自由財經</a><a href="https://www.ctee.com.tw/news/20270102700092-430304" target="_blank">工商時報</a><a href="https://money.udn.com/money/story/5613/9974890" target="_blank">經濟日報</a><a href="https://money.udn.com/money/story/5613/9975499" target="_blank">經濟日報</a></div></div>
+</article>
+<article class="article brief">
+  <h3>2027台灣經濟：預測機構估成長5.9%至7.2%（2026年基期逾13%）、AI投資效益檢驗與資安風險是變數；普發1萬元458萬人1月26日直接入帳、四口之家年收178.6萬元以下免稅；電商2026年前三季首度超越超商、印尼赴台移工破10萬居各國之首</h3>
+  <p class="body">中央社指在2026年成長率逾13%的高基期下，主要預測機構估2027年仍有5.9%至7.2%，但AI進入投資效益檢驗期、資安事件頻傳恐拖累出口與投資；財長莊翠雲稱普發現金1萬元約458萬人1月26日直接入帳、20日起分流預登記，育有兩名幼兒的雙薪四口之家年所得178.6萬元以下免繳綜所稅；經濟部統計2026年前三季電商營收成長首度超越便利商店業，統一超近四成獲利來自轉投資；印尼2026年逾36萬人赴海外工作、赴台突破10萬人超越香港、馬來西亞、日本居首；廚餘禁養豬元旦上路、餐飲業處理費占營收平均僅0.058%、八成業者獲利衝擊不到1%。</p>
+  <div class="sources"><div><span class="src-label">來源</span><a href="https://www.cna.com.tw/news/afe/202701020027.aspx" target="_blank">中央社</a><a href="https://ec.ltn.com.tw/article/paper/1784595" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/paper/1784596" target="_blank">自由財經</a></div><div><span class="src-label">台灣報導</span><a href="https://ec.ltn.com.tw/article/paper/1784519" target="_blank">自由財經</a><a href="https://ec.ltn.com.tw/article/breakingnews/5690312" target="_blank">自由財經</a><a href="https://money.udn.com/money/story/5612/9975956" target="_blank">經濟日報</a></div></div>
+</article>
+
+</section>
+
+
+    <footer>
+      <p>由 Claude 分析產出 · MA 面試準備用</p>
+      <p>CNBC · BBC · FT · WSJ · Al Jazeera · Yahoo Finance · TechCrunch · 經濟日報 · 工商時報 · 中央社 · 自由財經 · MoneyDJ</p>
+    </footer>
+  </div>
+</body>
+</html>
